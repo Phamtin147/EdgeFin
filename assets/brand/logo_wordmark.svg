@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" fill="none">
+  <defs>
+    <linearGradient id="efGoldW" x1="8" y1="8" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2B2"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#9A6B16"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="80" height="80" rx="20" fill="#040406" stroke="url(#efGoldW)" stroke-opacity="0.5" stroke-width="1.5"/>
+  <path d="M44 14 A30 30 0 1 1 20 62" stroke="url(#efGoldW)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M31.5 29 H57.5 L53 34.8 H37.8 V41.2 H52 V46.8 H37.8 V53.2 H57.5 L53 59 H31.5 V29 Z" fill="url(#efGoldW)"/>
+  <text x="104" y="50" fill="#FAF8F2" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="600" letter-spacing="7">EDGEFIN</text>
+  <text x="106" y="70" fill="#EAB308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="2.6">CELESTIAL ON-DEVICE VAULT</text>
+</svg>

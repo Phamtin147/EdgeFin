@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="efGold" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2B2"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#9A6B16"/>
+    </linearGradient>
+    <radialGradient id="efBg" cx="30%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#171923"/>
+      <stop offset="100%" stop-color="#040406"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#efBg)"/>
+  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="url(#efGold)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M64 16 A48 48 0 1 1 25.5 92.8" stroke="url(#efGold)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M44 40 H86 L79 49 H54 V59.5 H77 V68.5 H54 V79 H86 L79 88 H44 V40 Z" fill="url(#efGold)"/>
+</svg>
