@@ -10,11 +10,11 @@
 
 ## <img src="assets/icons/badge.svg" width="20" height="20" alt="team" /> Capstone Team (03 Members — Software Engineering)
 
-| No. | Full Name | Student ID | Email | Role & Primary Ownership |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | **Phạm Trung Tín** | `QE190087` | `huhume147@gmail.com` | **Team Leader** — On-Device AI/NLP Pipeline, Fine-Tuning & Quantization, Embedded Vector DB & Offline RAG, Anomaly/Forecast ML |
-| 2 | **Phạm Huỳnh Sum** | `QE190117` | `sumhoathanh@gmail.com` | **Member** — Flutter Mobile App UI/UX, Native Android Event-Driven `NotificationListenerService` & Durable Queue, Receipt OCR & Voice Input |
-| 3 | **Lê Kiên Cường** | `HE191111` | `cuongttgl1975@gmail.com` | **Member** — E2E Encrypted Sync Backend, Shared Group Wallets, Web Admin & OTA Model Registry (MLOps), CI/CD & QA Testing |
+| No. | Full Name | Student ID | Email | Role | Assigned Tasks |
+| :-: | :--- | :--- | :--- | :--- | :--- |
+| 1 | **Phạm Trung Tín** | `QE190087` | `huhume147@gmail.com` | **Team Leader** | *TBD* |
+| 2 | **Phạm Huỳnh Sum** | `QE190117` | `sumhoathanh@gmail.com` | **Member** | *TBD* |
+| 3 | **Lê Kiên Cường** | `HE191111` | `cuongttgl1975@gmail.com` | **Member** | *TBD* |
 
 ---
 
@@ -139,6 +139,7 @@ flowchart TD
 
 ## <img src="assets/icons/file-text.svg" width="20" height="20" alt="docs" /> Project Documentation
 
+- [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — Detailed step-by-step Master Implementation Plan (`WS-01` → `WS-10`, unassigned) with verified 2026 on-device AI/Android architecture, monorepo layout, contracts, and verification checklist.
 - [CAPSTONE_PROPOSAL_INSIDEUNI.md](docs/CAPSTONE_PROPOSAL_INSIDEUNI.md) — Official upgraded proposal ready for `insideuni.fpt.edu.vn` submission, 10 project tags, and defense Q&A brief.
 - [AI_TECHNICAL_SPECIFICATION.md](docs/AI_TECHNICAL_SPECIFICATION.md) — Detailed technical blueprint for all 4 On-Device AI modules, Vietnamese financial dataset design, adaptive device-tier fallback, benchmarking, and privacy threat model.
 - [TEAM_WORKLOAD_AND_ROADMAP.md](docs/TEAM_WORKLOAD_AND_ROADMAP.md) — 03-member SE responsibility matrix and 14-week Spring 2027 schedule aligned to FPT Review 1, 2, 3, and Final Defense.
