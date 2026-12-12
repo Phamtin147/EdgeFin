@@ -1,0 +1,58 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Python / AI Training
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+wandb/
+mlruns/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.tflite
+data/raw/
+data/private/
+
+# Flutter / Mobile / Android
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+**/android/.gradle/
+**/android/local.properties
+**/ios/Pods/
+
+# Node / Web Admin
+node_modules/
+dist/
+.next/
+coverage/
+*.log
+
+# Local Temp / Graphify Cache
+.system_generated/
+graphify-out/
+*.tmp
