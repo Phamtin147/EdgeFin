@@ -78,7 +78,7 @@ A major technical contribution of EdgeFin is curating a structured, clean, anony
 | **Stage 1: Gatekeeper** | Distilled Multilingual Encoder (`MiniLM` / `PhoBERT-mini` / `Distil-XLM-R`) binary classifier | `INT8` Dynamic/Static Quantization (`ONNX Runtime Mobile`) | `<= 15 ms` / `<= 35 MB` |
 | **Stage 2 (Tier A — High-RAM >= 6 GB)** | Fine-tuned Compact SLM (`Qwen2.5-0.5B-Instruct` or `Qwen3-0.6B`) trained with LoRA/QLoRA + GBNF JSON grammar constraint | `GGUF Q4_K_M` (`llama.cpp` mobile FFI) | `<= 1.2 s` / `~380–450 MB` |
 | **Stage 2 (Tier B — Low-RAM < 6 GB)** | Fine-tuned Multitask Token-NER + Sequence Classifier (`PhoBERT-base` / `XLM-R-base` distilled) | `INT8 ONNX` (`ONNX Runtime Mobile`) | `<= 450 ms` / `<= 85 MB` |
-| **Active Learning Memory** | On-device kNN lookup over user-corrected memo embeddings (cosine similarity `>= 0.85`) | Embedded `SQLite-vec` / `ObjectBox` HNSW | `<= 10 ms` / `< 5 MB` |
+| **Active Learning Memory** | On-device kNN lookup over user-corrected memo embeddings (cosine similarity `>= 0.85`) | Embedded `ObjectBox` HNSW (`UUID + Float32` only) | `<= 10 ms` / `< 5 MB` |
 
 - **Scientific Baseline Comparison**: We explicitly benchmark **Regex-Only Baseline** vs. **Distilled Encoder (Tier B)** vs. **Fine-Tuned SLM (Tier A)** vs. **Active-Learning Enhanced Pipeline** on both In-Domain and Unseen-Bank Holdout sets.
 
@@ -87,7 +87,7 @@ A major technical contribution of EdgeFin is curating a structured, clean, anony
 Pure vector RAG notoriously fails at numerical queries over financial ledgers (*"Tổng tiền ăn uống tháng 11 là bao nhiêu?"*). EdgeFin solves this via a **Hybrid Structured-SQL + Semantic-Vector RAG architecture**:
 
 1. **Query Intent & Slot Router**: Lightweight classifier / SLM tool-caller extracts intent (`AGGREGATE_SUM`, `COMPARE_PERIOD`, `LIST_SEMANTIC`, `TOP_MERCHANTS`, `BUDGET_ADVICE`) and temporal bounds (`this_month`, `last_7_days`, explicit dates).
-2. **Semantic Candidate Expansion (Vector DB)**: User concept phrases (e.g., `"cà phê"`, `"đi lại"`, `"mua sắm online"`) are embedded via quantized `multilingual-e5-small` (`INT8 ONNX`, 384-dim) and matched against transaction embeddings in `SQLite-vec` / `ObjectBox` HNSW.
+2. **Semantic Candidate Expansion (Vector DB)**: User concept phrases (e.g., `"cà phê"`, `"đi lại"`, `"mua sắm online"`) are embedded via quantized `multilingual-e5-small` (`INT8 ONNX`, 384-dim) and matched against transaction embeddings in `ObjectBox` HNSW (`UUID + Float32[384]`, 0 bytes PII).
 3. **Deterministic SQL Aggregation**: Exact sums, counts, percentages, and period deltas are executed directly on `SQLCipher` over the matched transaction IDs — guaranteeing **100% arithmetic fidelity**.
 4. **Grounded Local Synthesis**: Compact SLM (or structured template composer in Tier B) formats the exact SQL facts and top retrieved transactions into concise, natural Vietnamese insights — **zero external API calls, works fully in Airplane Mode**.
 
@@ -106,7 +106,7 @@ Pure vector RAG notoriously fails at numerical queries over financial ledgers (*
 - **Receipt OCR Pipeline**:
   - Image preprocessing (auto-crop, perspective/contrast enhancement) -> On-device OCR (`Google ML Kit Text Recognition` / `PaddleOCR-lite` Vietnamese model) -> Bounding-box horizontal line reconstruction -> Routed into **AI Module 1** extractor to output `merchant`, `date`, `line_items`, and `total_vnd`.
 - **Vietnamese Voice-to-Expense Pipeline**:
-  - On-device speech transcription (Android SpeechRecognizer / quantized `Whisper-tiny` offline option) -> Text routed to **AI Module 1** to extract `amount`, `category`, `wallet=Cash`, and `note` from casual Vietnamese speech (*"Trưa nay mua cơm tấm 35k với trà đá 5k"*).
+  - On-device offline streaming Vietnamese ASR (`sherpa_onnx` with `sherpa-onnx-zipformer-vi`, optional Android `SpeechRecognizer` fallback) -> Text routed to **AI Module 1** to extract `amount`, `category`, `wallet=Cash`, and `note` from casual Vietnamese speech (*"Trưa nay mua cơm tấm 35k với trà đá 5k"*).
 
 ---
 
@@ -124,5 +124,5 @@ Pure vector RAG notoriously fails at numerical queries over financial ledgers (*
 ## 5. Privacy-by-Design & Security Threat Model
 
 1. **Zero Raw Notification Exfiltration**: Raw banking notifications, SMS bodies, and OCR receipt texts NEVER leave the user's device. Verified via MitM proxy inspection during QA testing.
-2. **Encrypted Data at Rest**: Both structured transaction tables and vector embeddings reside inside `SQLCipher` (`AES-256`) protected by keys stored in Android Keystore / hardware-backed Secure Enclave.
-3. **Zero-Knowledge Optional Cloud Sync**: When users enable multi-device backup, records are encrypted client-side with `AES-256-GCM` using a user-derived key (`Argon2id`) before upload; the backend server only stores opaque ciphertext blobs.
+2. **Encrypted Data at Rest (Zero-PII Split Architecture)**: 100% of structured transaction tables and raw text reside inside `SQLCipher` (`AES-256`) protected by keys stored in Android Keystore / hardware-backed TEE; the companion `ObjectBox` HNSW index stores only `{tx_uuid, embedding[384]}` (0 bytes of PII).
+3. **Zero-Knowledge Account Backup & Multi-Device Sync**: App operates 100% offline by default without requiring login. When users enable multi-device backup/restore via their account (`Email + Password` + optional `6-digit Backup PIN`), client-side `Argon2id` dual-branch key derivation isolates the authentication hash from the local encryption key, encrypting records with `AES-256-GCM` before upload so PostgreSQL stores opaque ciphertext blobs only (no raw hashes or manual backup files for users to manage).

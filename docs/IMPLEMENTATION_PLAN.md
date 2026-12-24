@@ -19,11 +19,13 @@ Trước khi triển khai, các quyết định kỹ thuật rủi ro cao nhất
 
 ---
 
-## 2. Key Architecture Choices to Finalize Before Coding
+## 2. Key Architecture Choices (Finalized Before Coding)
 
-- [ ] **Backend Stack**: Đề xuất **FastAPI (Python 3.12+) + PostgreSQL + SQLAlchemy 2.0 + Docker** (đồng bộ ngôn ngữ Python với pipeline AI/MLOps) thay vì ASP.NET Core.
-- [ ] **Local Vector DB**: Đề xuất **SQLCipher (Ledger AES-256) + ObjectBox HNSW (chỉ lưu UUID + Float32 Vector 384-dim, 0 bytes PII)**.
-- [ ] **Phân công Task**: Sau khi thống nhất các Workstreams `WS-01` → `WS-10` bên dưới, nhóm điền cột `Assigned Tasks` trong `README.md` và cập nhật bảng trong [TEAM_WORKLOAD_AND_ROADMAP.md](TEAM_WORKLOAD_AND_ROADMAP.md).
+- [x] **Product Scope**: **100% Pure Personal Multi-Account Expense Management** (theo dõi nhiều tài khoản ngân hàng, ví điện tử và tiền mặt cá nhân, tự khử trùng chuyển khoản nội bộ; **loại bỏ** tính năng ví nhóm/quỹ chung nhiều người dùng để giữ tuyệt đối trọng tâm *Personal* và *Privacy-First*).
+- [x] **Backend Stack**: **FastAPI (Python 3.12+) + PostgreSQL 17 + SQLAlchemy 2.0 + Alembic + Docker** (đồng bộ ngôn ngữ Python với pipeline AI/MLOps).
+- [x] **Local Vector DB**: **Zero-PII Split Architecture** — `SQLCipher` (Ledger AES-256 + Android Keystore) + `ObjectBox HNSW` (chỉ lưu `tx_uuid` + `Float32[384]`, 0 bytes PII).
+- [x] **Zero-Knowledge Sync UX**: Chạy Offline mặc định không cần tài khoản; khi bật sao lưu/đổi máy dùng **Email + Password** (kèm tùy chọn **Mã PIN 6 số** giống Zalo/WhatsApp/Bitwarden) với `Argon2id` dual-branch key derivation + `AES-256-GCM` — người dùng không bao giờ phải giữ file thủ công hay ghi nhớ chuỗi hash.
+- [ ] **Phân công Task**: Sau khi 2 GVHD chốt tên đề tài và đề cương, nhóm điền cột `Assigned Tasks` trong `README.md` và xác nhận phân bổ `WS-01` → `WS-10` trong [TEAM_WORKLOAD_AND_ROADMAP.md](TEAM_WORKLOAD_AND_ROADMAP.md).
 
 ---
 
@@ -41,7 +43,7 @@ flowchart TD
     WS06["WS-06: AI Module 2 (Hybrid SQL + Vector Offline RAG)"]
     WS07["WS-07: AI Module 3 (Anomaly Detection & Cash-Flow Forecast)"]
     WS08["WS-08: AI Module 4 (Receipt OCR & Vietnamese Voice STT)"]
-    WS09["WS-09: Backend E2E Sync, Group Wallets & Web Admin MLOps"]
+    WS09["WS-09: Backend Zero-Knowledge Sync, Bank Registry & Web Admin MLOps"]
     WS10["WS-10: Benchmarks, Privacy Audit, CI/CD & Defense Packaging"]
 
     WS01 --> WS02
@@ -84,10 +86,10 @@ EdgeFin/
 │   │   └── native_ai/          # NDK/FFI hooks
 │   └── lib/
 │       ├── core/               # Theme (Material 3), SQLCipher, ObjectBox, Crypto (AES-256-GCM/Argon2id)
-│       ├── features/           # transactions, wallets, budgets, goals, group_split, ai_chat, ocr_voice, settings
+│       ├── features/           # home, transactions, wallets, budgets_goals, ai_chat, ocr_voice, sync_settings
 │       └── ai_engine/          # DeviceTierDetector, GatekeeperRunner, SlmRunner, RagEngine, AnomalyEngine
-├── backend/                    # FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL + Docker
-│   ├── app/api/                # auth, e2e_sync, group_wallets, model_registry (OTA)
+├── backend/                    # FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL 17 + Docker
+│   ├── app/api/                # auth, e2e_sync, bank_schemas, model_registry (OTA)
 │   └── tests/
 ├── web-admin/                  # React + TypeScript + Vite + Tailwind CSS (MLOps Model Registry & Benchmarks)
 └── .github/workflows/          # CI/CD: lint, unit test, Flutter build APK, Docker build
@@ -181,9 +183,9 @@ EdgeFin/
 ### WS-05: Flutter Core Application, UI/UX & Local Encrypted Storage
 **Mục tiêu**: Xây dựng ứng dụng di động chuẩn Material 3, bảo mật dữ liệu tại chỗ bằng `SQLCipher` + Android Keystore và tích hợp cầu nối chạy AI On-Device.
 
-- [ ] **Step 5.1 — Thiết kế Design System & Navigation**:
-  - Áp dụng Material 3 (Light/Dark Mode), `go_router`, state management (`Riverpod` hoặc `Bloc`).
-  - 5 tab chính: **Dashboard (Tổng quan & Burn-rate)**, **Transactions (Sổ giao dịch & Review hàng đợi)**, **AI Assistant (Offline Chat + Quick OCR/Voice)**, **Budgets & Goals (Ngân sách, Tiết kiệm, Ví nhóm)**, **Settings (Device Tier, OTA Models, E2E Sync, Privacy Audit)**.
+- [ ] **Step 5.1 — Thiết kế Design System & Navigation (theo [DESIGN.md](DESIGN.md))**:
+  - Áp dụng **Titanium Noir: Celestial Vault** (High-Contrast Obsidian Dark & Seraphic Porcelain Light, Frosted Glass, *Wealth Steps* background), `go_router`, state management (`Riverpod`).
+  - 5 vị trí điều hướng chuẩn Money Lover + AI On-Device: **Tổng quan (`Home` — Hero Vault Card, Multi-Account Wallets, Báo cáo nhanh)**, **Sổ chi tiêu (`Ledger` — lọc tháng, hàng đợi duyệt AI Active Learning)**, **Nút `+` nổi trung tâm (`Quick Add FAB` — Nhập tay / Quét hóa đơn OCR / Giọng nói Offline)**, **Ngân sách & Dự báo (`Budgets & Forecast` — mục tiêu tiết kiệm, burn-rate, cảnh báo bất thường)**, **AI Offline (`Hybrid RAG` Chat)**; mục **Cài đặt (`Settings` — Device Tier, OTA Models, Account E2E Sync, Privacy Audit)** đặt gọn ở thanh header.
 - [ ] **Step 5.2 — Encrypted Local Storage (`SQLCipher` + `ObjectBox`)**:
   - Sinh DB encryption key 256-bit lưu an toàn trong **Android Keystore** (`flutter_secure_storage`).
   - Triển khai tầng Repository trên `SQLCipher` cho toàn bộ 10 bảng nghiệp vụ.
@@ -257,24 +259,24 @@ EdgeFin/
 
 ---
 
-### WS-09: Backend E2E Encrypted Sync, Group Wallets & Web Admin MLOps Portal
-**Mục tiêu**: Xây dựng hạ tầng đám mây tối giản, Zero-Knowledge (server không đọc được dữ liệu chi tiêu cá nhân), hỗ trợ chia tiền nhóm và quản trị cập nhật model AI qua OTA.
+### WS-09: Backend Zero-Knowledge E2E Sync, Bank Schema Registry & Web Admin MLOps Portal
+**Mục tiêu**: Xây dựng hạ tầng đám mây tối giản, Zero-Knowledge (server không đọc được dữ liệu chi tiêu cá nhân), cho phép đổi máy mượt mà chỉ bằng tài khoản + PIN/mật khẩu, quản lý whitelist/cấu trúc ngân hàng fallback và cập nhật model AI qua OTA.
 
-- [ ] **Step 9.1 — Backend Core (`FastAPI` + `PostgreSQL` + `Docker Compose`)**:
-  - Authentication (JWT Access/Refresh Token, Argon2/Bcrypt password hashing), Alembic migrations.
-- [ ] **Step 9.2 — Zero-Knowledge E2E Encrypted Sync**:
-  - Trên Flutter: dẫn xuất khóa mã hóa từ mật khẩu đồng bộ của user bằng **`Argon2id`**, mã hóa từng bản ghi giao dịch bằng **`AES-256-GCM`** trước khi gửi lên server.
-  - Trên Backend: API `POST /sync/push` và `GET /sync/pull?since_cursor=...` chỉ lưu và trả về `ciphertext_b64` + `nonce_b64` + `logical_clock`. Giải quyết xung đột bằng Last-Write-Wins (LWW) + tombstone soft-delete.
-- [ ] **Step 9.3 — Shared Group Wallets & Bill Splitting**:
-  - API tạo nhóm, mời thành viên (QR/invite code), thêm khoản chi chung (chia đều / chia theo tỷ lệ / chia theo số tiền cố định), tính toán thuật toán tối ưu nợ (**Debt Simplification** — tối thiểu hóa số lượt chuyển khoản thanh toán).
-- [ ] **Step 9.4 — Web Admin & MLOps OTA Model Registry (`React + TypeScript + Tailwind`)**:
-  - Trang quản lý Model Artifacts: upload file `.onnx` / `.gguf` (lưu MinIO/S3 hoặc local volume), tự động tính `SHA-256`, khai báo `version`, `device_tier`, `min_app_version`, `benchmark_metrics`, bật/tắt trạng thái `STABLE / CANARY / ROLLBACK`.
+- [ ] **Step 9.1 — Backend Core (`FastAPI` + `PostgreSQL 17` + `Docker Compose`)**:
+  - Authentication (Email + Password, JWT Access/Refresh Token, `Argon2id` password hashing, quản lý thiết bị đăng nhập), Alembic migrations.
+- [ ] **Step 9.2 — Zero-Knowledge E2E Encrypted Account Backup & Multi-Device Sync**:
+  - Trên Flutter: từ Mật khẩu đăng nhập + tùy chọn **Mã PIN 6 số sao lưu** của user (trải nghiệm thân thiện giống Zalo/WhatsApp/Bitwarden, không bắt user nhớ chuỗi hash hay copy file thủ công), dùng **`Argon2id` dual-branch key derivation** sinh khóa mã hóa cục bộ (không gửi lên server), mã hóa từng bản ghi giao dịch bằng **`AES-256-GCM`** trước khi đồng bộ.
+  - Trên Backend: API `POST /sync/push` và `GET /sync/pull?since_cursor=...` chỉ lưu và trả về `ciphertext_b64` + `nonce_b64` + `logical_clock`. Giải quyết xung đột bằng Last-Write-Wins (LWW) + tombstone soft-delete; hỗ trợ đổi PIN/mật khẩu (re-wrap key) và quản lý phiên thiết bị.
+- [ ] **Step 9.3 — Dynamic Bank Whitelist & Fallback Notification Schema Registry**:
+  - API `GET /bank-schemas/latest` và trang quản trị danh sách package name của 12+ ngân hàng/ví VN, mẫu nhận diện fallback và metadata thương hiệu/danh mục để app tự cập nhật khi ngân hàng đổi cấu trúc thông báo mà không cần build/phát hành lại APK.
+- [ ] **Step 9.4 — Web Admin & MLOps OTA Model Registry (`React + TypeScript + Vite + Tailwind`)**:
+  - Trang quản lý Model Artifacts: upload file `.onnx` / `.gguf` (lưu local volume / S3-compatible), tự động tính `SHA-256`, khai báo `version`, `device_tier` (`A`/`B`), `min_app_version`, `benchmark_metrics`, bật/tắt trạng thái `STABLE / CANARY / ROLLBACK`.
   - API `GET /models/manifest?tier=A&app_version=1.0.0` cho mobile kiểm tra cập nhật Wi-Fi.
-  - Trang quản lý Fallback Bank Metadata & Dashboard hiển thị biểu đồ benchmark các phiên bản model.
+  - Dashboard trực quan hiển thị biểu đồ benchmark (F1, Latency, RAM, MAPE) giữa các phiên bản model & Regex baseline.
 - [ ] **Step 9.5 — Mobile OTA Downloader & Rollback**:
   - Flutter tải model mới qua Wi-Fi, kiểm tra khớp 100% `SHA-256`, chạy 3 mẫu **Inference Sanity Check** trước khi hot-swap; nếu lỗi tự động rollback về bản cũ.
 
-**DoD**: Inspect database PostgreSQL trên server xác nhận chỉ có ciphertext; cập nhật 1 phiên bản model từ Web Admin → Mobile nhận thông báo, tải về, verify SHA-256 và đổi model thành công.
+**DoD**: Inspect database PostgreSQL trên server xác nhận chỉ có ciphertext; đăng nhập trên thiết bị Android thứ 2 khôi phục toàn bộ sổ chi tiêu bằng mật khẩu/PIN thành công; cập nhật 1 phiên bản model từ Web Admin → Mobile nhận thông báo, tải về, verify SHA-256 và đổi model thành công.
 
 ---
 
@@ -292,7 +294,7 @@ EdgeFin/
 - [ ] **Step 10.4 — FPT Capstone Milestones Mapping**:
   - **Review 1 (Tuần 4)**: Hoàn thành `WS-01`, `WS-02`, `WS-04` (capture live), Stage 1 Gatekeeper (`WS-03`) & khung Backend/Web Admin.
   - **Review 2 (Tuần 8)**: Hoàn thành `WS-03` (Full Tier A/B), `WS-05`, `WS-06` (Offline Hybrid RAG), `WS-08` (OCR + Voice) — Demo **Airplane Mode** lần 1.
-  - **Review 3 (Tuần 12)**: Hoàn thành `WS-07` (Anomaly + Forecast), `WS-09` (E2E Sync + Group Wallets + OTA Registry), chạy trọn bộ benchmark & Privacy Audit.
+  - **Review 3 (Tuần 12)**: Hoàn thành `WS-07` (Anomaly + Forecast), `WS-09` (Account Zero-Knowledge E2E Sync + Bank Schema Registry + OTA Model Registry), chạy trọn bộ benchmark & Privacy Audit.
   - **Final Defense (Tuần 14)**: Hoàn thiện Báo cáo KLTN, Slide bảo vệ, Kịch bản Demo Live (bật Airplane Mode ngay trên sân khấu) + Video dự phòng.
 
 ---

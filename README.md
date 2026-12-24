@@ -1,6 +1,6 @@
 # <img src="assets/icons/layers.svg" width="28" height="28" alt="EdgeFin" /> EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing
 
-> **Vietnamese Title**: EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Bảo mật ứng dụng AI On-Device và Phân tích Thông báo Tự động  
+> **Vietnamese Title**: EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Ưu tiên Quyền riêng tư ứng dụng AI On-Device và Phân tích Thông báo Tự động  
 > **Abbreviation**: `EdgeFin`  
 > **Institution**: FPT University — Quy Nhon Campus (`Software Engineering`)  
 > **Program**: Capstone Project (Khóa luận Tốt nghiệp — KLTN), Semester **Spring 2027**  
@@ -39,7 +39,7 @@ EdgeFin combines **Event-Driven Native Mobile Systems** with **four verifiable, 
 - **On-Device Human-in-the-Loop Active Learning**: User corrections to categories or merchants are immediately embedded into the local Vector DB so future similar memos auto-correct via few-shot nearest-neighbor retrieval with zero cloud retraining.
 
 ### 2. Embedded Local Vector Database & Hybrid Offline Financial RAG Assistant
-- **Local Encrypted Vector Store**: Quantized multilingual/Vietnamese embeddings (`multilingual-e5-small` / `MiniLM` INT8 ONNX) indexed in an embedded HNSW vector store (`SQLite-vec` / `ObjectBox`) inside `SQLCipher` (AES-256).
+- **Local Encrypted Vector Store (Zero-PII Split Architecture)**: Quantized multilingual/Vietnamese embeddings (`multilingual-e5-small` INT8 ONNX, 384-dim) indexed in **`ObjectBox` HNSW** (storing only `{tx_uuid, embedding}` with 0 bytes of PII), paired with **`SQLCipher` (AES-256)** protected by Android Keystore for 100% of sensitive transaction data.
 - **Hybrid SQL + Vector RAG (Zero Arithmetic Hallucination)**: Combines deterministic local SQL aggregation (exact sums, date ranges, averages) with HNSW semantic search (e.g., matching `"cà phê"` to `Highlands`, `Phuc Long`, `Katinat`, `"cf sang"`) and on-device SLM natural Vietnamese Q&A synthesis.
 
 ### 3. Real-Time Spending Anomaly Detection & Cash-Flow Forecasting
@@ -51,9 +51,9 @@ EdgeFin combines **Event-Driven Native Mobile Systems** with **four verifiable, 
 - **Voice-to-Transaction Parsing**: Natural Vietnamese speech (*"Sáng nay ăn phở bò 45 nghìn tiền mặt"*) transcribed and parsed into structured cash transactions in one tap.
 
 ### 5. Zero-API Event-Driven Capture, E2E Encrypted Sync & MLOps OTA Portal
-- **Event-Driven Capture**: Native Android `NotificationListenerService` (Kotlin) + durable `WorkManager` local queue + timestamp reconciliation + SHA-256 deduplication window for delayed/OS-throttled alerts.
-- **Zero-Knowledge E2E Sync & Group Finance**: Optional client-side `AES-256-GCM` encrypted cross-device sync plus shared group wallets and bill splitting.
-- **Web Admin & MLOps Portal**: Model Registry for versioned quantized artifacts (`ONNX / GGUF / LiteRT`), SHA-256 checksum verification, device-tier OTA delivery, fallback schema registry, and anonymized benchmark analytics.
+- **Zero-API Event-Driven Capture**: Native Android `NotificationListenerService` (Kotlin) + durable `WorkManager` local queue + timestamp reconciliation + SHA-256 deduplication window for delayed/OS-throttled alerts across multiple personal bank accounts and e-wallets (with automatic internal-transfer detection between the user's own accounts).
+- **Zero-Knowledge Account Backup & Multi-Device Sync**: Offline-first by default; optional cross-device sync via standard user account (`Email + Password` + optional `6-digit Backup PIN`) with client-side `Argon2id` dual-branch key derivation and `AES-256-GCM` encryption (no raw hashes or manual backup files for users to manage; server stores ciphertext only).
+- **Web Admin & MLOps Portal**: Model Registry for versioned quantized artifacts (`ONNX / GGUF`), SHA-256 checksum verification, device-tier OTA delivery, bank notification whitelist/fallback schema registry, and anonymized benchmark analytics.
 
 ---
 
@@ -81,15 +81,15 @@ flowchart TD
         A5["AI Module 3: Isolation Forest Anomaly & Cash-Flow Forecast"]
     end
 
-    subgraph LocalData["Encrypted On-Device Storage"]
-        D1["SQLCipher Structured Ledger (AES-256)"]
-        D2["Embedded Vector DB (SQLite-vec / ObjectBox HNSW)"]
+    subgraph LocalData["Encrypted On-Device Storage (Zero-PII Split)"]
+        D1["SQLCipher Structured Ledger (AES-256 + Keystore)"]
+        D2["ObjectBox HNSW Vector Index (UUID + Float32 Only)"]
     end
 
-    subgraph CloudMLOps["Optional E2E Sync & Web Admin MLOps"]
-        B1["FastAPI / ASP.NET Core + PostgreSQL"]
-        B2["Client-Side AES-256-GCM Encrypted Sync & Group Wallets"]
-        B3["React/TS Web Admin: OTA Model Registry & Benchmarks"]
+    subgraph CloudMLOps["Minimal E2E Sync & Web Admin MLOps"]
+        B1["FastAPI + PostgreSQL 17 (Docker)"]
+        B2["Account Auth & Client-Side AES-256-GCM Zero-Knowledge Sync"]
+        B3["React/TS Web Admin: OTA Model & Bank Schema Registry"]
     end
 
     S1 --> C1 --> C2 --> A1
@@ -131,9 +131,9 @@ flowchart TD
 | :--- | :--- |
 | **Mobile & Native OS Layer** | Flutter (Dart), Native Android Kotlin (`NotificationListenerService`, `WorkManager`), Material 3 |
 | **AI Training & Quantization** | Python, PyTorch, Hugging Face Transformers, PEFT (LoRA/QLoRA), `llama.cpp` (GGUF Q4_K_M), ONNX Runtime / LiteRT quantization, scikit-learn / LightGBM |
-| **On-Device AI Runtime** | `ONNX Runtime Mobile` / `LiteRT`, `llama.cpp` FFI, `Google ML Kit` / `PaddleOCR-lite`, Multilingual INT8 Embedding Model |
-| **Local Encrypted & Vector DB** | `SQLCipher` (AES-256 encrypted SQLite) + `SQLite-vec` / `ObjectBox` HNSW Vector Index |
-| **Backend & Web Admin (MLOps)** | FastAPI or ASP.NET Core, PostgreSQL, Docker, React + TypeScript + Tailwind CSS, GitHub Actions CI/CD |
+| **On-Device AI Runtime** | `ONNX Runtime Mobile`, `llama.cpp` FFI (NDK r27+, 16 KB page size), `Google ML Kit` / `PaddleOCR-lite`, `sherpa_onnx` (`zipformer-vi`), `multilingual-e5-small` INT8 |
+| **Local Encrypted & Vector DB** | Zero-PII Split: `SQLCipher` (AES-256 encrypted SQLite + Android Keystore) + `ObjectBox` HNSW Vector Index (`UUID + Float32[384]` only) |
+| **Backend & Web Admin (MLOps)** | FastAPI (Python 3.12+), PostgreSQL 17, SQLAlchemy 2.0, Alembic, Docker, React + TypeScript + Vite + Tailwind CSS, GitHub Actions CI/CD |
 
 ---
 
@@ -145,6 +145,7 @@ flowchart TD
 - [AI_TECHNICAL_SPECIFICATION.md](docs/AI_TECHNICAL_SPECIFICATION.md) — Detailed technical blueprint for all 4 On-Device AI modules, Vietnamese financial dataset design, adaptive device-tier fallback, benchmarking, and privacy threat model.
 - [TEAM_WORKLOAD_AND_ROADMAP.md](docs/TEAM_WORKLOAD_AND_ROADMAP.md) — 03-member SE responsibility matrix and 14-week Spring 2027 schedule aligned to FPT Review 1, 2, 3, and Final Defense.
 - [EMAIL_REPLY_FUQN_SPRING2027.md](docs/EMAIL_REPLY_FUQN_SPRING2027.md) — Strategy analysis and ready-to-send Vietnamese reply email to FUQN Academic Affairs (`daotao.fuqn@fe.edu.vn`) before the 16/12/2026 deadline.
+- [insideuni_topic_v1_2026-12-10.jpg](docs/archive/insideuni_topic_v1_2026-12-10.jpg) — Archived Ver 1 registration snapshot on `insideuni.fpt.edu.vn` (10/12/2026).
 
 ---
 
