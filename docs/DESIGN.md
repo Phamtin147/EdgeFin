@@ -275,3 +275,29 @@ abstract final class EdgeFinTokens {
   --ef-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 ```
+
+---
+
+## 10. Motion & Animation Choreography Specification
+
+Mọi chuyển động trong EdgeFin tuân theo triết lý **Physical Spring & Expo Deceleration** (giống vật lý kính và kim loại thật — tuyệt đối không dùng hiệu ứng nảy quá lố hay mờ nhòe chậm chạp).
+
+### 10.1 Motion Curves & Timing Table
+
+| Interaction / Element | Duration | CSS Curve / Flutter Curve | Spec & Haptic |
+| :--- | :---: | :--- | :--- |
+| **Hero & Vault Balance Counter** | `480 ms` | `easeOutQuart` (`1 - (1-p)^4`) / `Curves.easeOutQuart` | Nội suy mượt từng khung hình từ số dư cũ sang mới khi đổi ví hoặc có giao dịch mới; nháy màu `#FDA4AF` (chi) hoặc `#6EE7B7` (thu) trong `520 ms`. |
+| **Floating Dock Sliding Capsule** | `360 ms` | `cubic-bezier(0.32, 1.28, 0.52, 1)` / `SpringSimulation` | Viên thuốc kính lỏng `.dock-indicator` trượt ngang `translateX(tabIndex * 100%)` kèm overshoot vật lý siêu nhẹ + `HapticFeedback.selectionClick()`. |
+| **Vault Card 3D Switch** | `380 ms` | `cubic-bezier(0.22, 1, 0.36, 1)` / `Curves.easeOutExpo` | Chuyển ví bằng `translateX(18px → 0) rotateY(-8° → 0) scale(0.97 → 1)` + specular light quét mặt kính. |
+| **Vault Card 3D Tilt (Gyro / Pointer)** | `160 ms` | `ease-out` | Nghiêng `rotateX ±7°`, `rotateY ±8°` theo cảm biến nghiêng (`sensors_plus`) hoặc con trỏ, phản chiếu radial gradient tại `--mx / --my`. |
+| **Screen & List Staggered Entrance** | `360 ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Mờ nhẹ + trồi lên (`translateY(14px) scale(0.985) blur(4px) → 0`), độ trễ bậc thang `30–45 ms` giữa các khối. |
+| **New AI Transaction Flash** | `1200 ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Giao dịch mới từ Notification / OCR / Voice trượt vào đầu danh sách từ `-16px` với viền ánh ngọc `rgba(52,211,153,0.65)` rồi dịu dần về chuẩn. |
+| **Analytics Category Bar Fill** | `620 ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Thanh cơ cấu chi tiêu giãn mượt `scaleX(0 → 1)` từ cạnh trái khi mở tab Phân tích. |
+| **WebGL Glass Press Ripple** | `200 ms` | Linear decay `pulse` | Khi chạm nút kính hoặc chuyển tab, tăng tạm `lift +0.025` và `bend +10` trong shader tạo cảm giác mặt kính sáng và nén nhẹ dưới ngón tay. |
+| **OCR Laser Scanline (ML Kit)** | `2100 ms` | `ease-in-out` infinite | Tia sáng `#7DD3FC → #FFFFFF → #7DD3FC` (`box-shadow: 0 0 14px 3px rgba(125,211,252,0.55)`) quét dọc `8% ↔ 88%` khung hóa đơn. |
+| **Offline Voice Waveform (`sherpa-onnx`)** | `900 ms` | `ease-in-out` infinite | 9 cột sóng âm gradient `#7DD3FC → #34D399` co giãn `scaleY(0.28 ↔ 1.0)` lệch pha `0.06s–0.36s`. |
+| **Offline RAG Local Thinking Pulse** | `380 ms` | `1100 ms` dot bounce | Hiện 3 chấm `#7DD3FC` nảy nhẹ kèm dòng `Querying SQLCipher + ObjectBox HNSW...` trước khi trả kết quả xác định. |
+| **Dynamic Island Live Status** | `350 ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Nở rộng `126×36 → 248×40`, tự động làm mờ `.status-bar` về `opacity: 0` (`200 ms`) để tuyệt đối không đè badge `0B Cloud`, tự thu gọn sau `2600 ms`. |
+
+### 10.2 Accessibility & Reduced Motion (`MediaQuery.disableAnimations`)
+- Khi thiết bị bật **Reduce Motion** (`prefers-reduced-motion: reduce` trên Web hoặc `MediaQuery.of(context).disableAnimations` trên Android), tắt toàn bộ `translateY`, `blur`, `rotateY`, và nhịp thở ánh sáng nền — giữ lại fade opacity ngắn `150 ms` và cập nhật số dư tức thì.
