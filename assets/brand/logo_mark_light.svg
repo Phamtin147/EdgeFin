@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="efV5Light" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EBE9E4"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="34" fill="url(#efV5Light)"/>
+  <rect x="1.25" y="1.25" width="125.5" height="125.5" rx="32.75" stroke="#141416" stroke-opacity="0.10" stroke-width="1.5"/>
+  <!-- V5 Architectural Blade E + Emerald Offline Dot (Light Mode) -->
+  <path d="M36 34 H92 L85.5 44 H36 V34 Z" fill="#141416"/>
+  <path d="M36 59 H76 L70 69 H36 V59 Z" fill="#141416"/>
+  <path d="M36 84 H92 L85.5 94 H36 V84 Z" fill="#141416"/>
+  <circle cx="86" cy="64" r="6" fill="#059669"/>
+</svg>

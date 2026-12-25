@@ -51,7 +51,27 @@ EdgeFin không đi theo phong cách app tài chính phẳng đại trà hay giao
 | | | `status.rose` | `#FB7185` (text `#FDA4AF`, bg `rgba(251,113,133,0.10)`, border `0.30`) | Cảnh báo bất thường Isolation Forest, tổng chi tiêu |
 | | | `status.amber` | `#FBBF24` | Giao dịch độ tin cậy thấp (`confidence < 0.85`) cần user xác nhận |
 
-### 2.2 Quy tắc Màu Tài chính (Semantic Financial Rules)
+### 2.2 Secondary Light Theme — **Porcelain Liquid-Glass (adapted from Uberdesigner `paper-widgets`)**
+
+Khi người dùng chuyển sang **Light Mode**, toàn bộ hệ thống (WebGL Shader nền, Vault Card, Action Pills, KPI Cards, Offline RAG Chat, Bottom Sheet, Notification Toast, Floating Dock và Brand Logo) chuyển đồng bộ sang bảng màu sứ ấm:
+
+| Layer | Tỉ lệ | Token Name | Value (Hex / RGBA) | Công dụng |
+| :--- | :---: | :--- | :--- | :--- |
+| **Warm Paper Canvas** | **60%** | `light.bgVoid` | `#E7E5E0` | Nền giấy ấm (`radial-gradient(circle at 28% 18%, #F4F2ED 0%, #E7E5E0 68%)`) |
+| | | `light.bgScreen` | `#EBE9E4` | Nền màn hình gốc bên dưới lớp WebGL Porcelain Sweep |
+| **Porcelain Frosted Glass** | **28%** | `light.glassTint` | `#F8F7F4` (`vec3(0.972, 0.968, 0.956)`) | Màu pha kính mờ trong shader (`uLight = 1.0`, `tint = 0.44`, `uDim = 1.0`) |
+| | | `light.surfaceTile` | `rgba(248, 247, 244, 0.72)` | Dòng giao dịch, card phân tích, bong bóng AI |
+| | | `light.surfaceSheet` | `rgba(248, 247, 244, 0.97)` | Bottom Sheet (OCR / Voice / AI Parse Inspector) |
+| | | `light.shadowWarm` | `0 28px 46px -30px rgba(40, 34, 20, 0.35)` | Bóng đổ ấm chuẩn `paper-widgets` (không dùng bóng đen xám đục) |
+| | | `light.hairline` | `rgba(20, 20, 22, 0.08)` | Viền mảnh mặc định `1px` |
+| **Ink Hierarchy** | **8%** | `light.textPrimary` | `#141416` | Số dư Hero, tên merchant, tiêu đề, CTA chính |
+| | | `light.textSecondary` | `#6B6860` | Nhãn phụ, tên tài khoản, mô tả |
+| | | `light.textDim` | `#8B887F` | Thời gian, gợi ý thao tác |
+| **Semantic Accents** | **4%** | `light.accentSky` | `#0284C7` (chart gradient `#0284C7 → #2B36FF`) | Chuyển khoản nội bộ, ZK Sync, biểu đồ thanh |
+| | | `light.statusEmerald` | `#059669` (text `#047857`) | Badge `0B Cloud`, thu nhập, chấm V5 Offline Active |
+| | | `light.statusRose` | `#DC2626` (text `#B91C1C`) | Cảnh báo bất thường Isolation Forest |
+
+### 2.3 Quy tắc Màu Tài chính (Semantic Financial Rules)
 - **Chi tiêu thường (Debit)**: Hiển thị trung tính `rgba(255, 255, 255, 0.88)` (không tô đỏ chói gây lo âu trên danh sách dài).
 - **Thu nhập (Credit)**: `#34D399` (Emerald).
 - **Chuyển khoản nội bộ (Internal Transfer — VCB ↔ MoMo ↔ MB)**: `#7DD3FC` (Celestial Sky) kèm tag `Chuyển nội bộ`, **tự động loại trừ** khỏi tổng chi tiêu và biểu đồ cơ cấu.
@@ -158,11 +178,11 @@ gc += rim * (0.06 + 0.44 * t1 + 0.24 * t2);
 
 ## 6. Brand Assets, Fonts & Iconography (`assets/`)
 
-### 6.1 Brand Identity Pack (`assets/brand/`)
-- `app_icon_1024.png` (`1024×1024`) & `app_icon_512.png` (`512×512`) — Biểu tượng ứng dụng 3D **Obsidian Liquid-Glass** (kính mờ bo squircle + viền khúc xạ specular + chữ `E` bạch kim chải mờ có tia tán sắc `#7DD3FC`/`#34D399`).
-- `logo_mark.svg` — Logo vector vuông tối giản (1:1) đồng bộ nền `#07080A` và thanh nhấn `#7DD3FC → #34D399`.
-- `logo_wordmark.svg` — Logo + chữ `EdgeFin` (`Hanken Grotesk`) + dòng phụ `ON-DEVICE AI · 0B CLOUD`.
+### 6.1 Brand Identity Pack — **V5 Architectural Blade E + Emerald Dot (`assets/brand/`)**
+- `logo_mark.svg` (Dark `#07080A` / `#F7F8FA` / `#34D399`) & `logo_mark_light.svg` (Light `#F8F7F4` / `#141416` / `#059669`) — Biểu tượng chính thức V5: 3 thanh ngang vát cạnh hình học tạo chữ `E` sắc nét (Event-Driven · Edge AI · Encrypted Vault) kết hợp chấm tròn xanh ngọc lục bảo biểu thị trạng thái `0B Cloud / On-Device Active`. Rõ nét ở mọi kích thước từ `1024px` xuống `24px`.
+- `logo_wordmark.svg` & `logo_wordmark_light.svg` — Logo V5 + chữ `EdgeFin` (`Hanken Grotesk`) + dòng phụ `ON-DEVICE AI · 0B CLOUD`.
 - `ic_stat_edgefin.svg` — Icon đơn sắc `#FFFFFF` (`24×24`) cho thanh trạng thái Android `NotificationListenerService`.
+- `app_icon_1024.png` / `app_icon_512.png` (Dark) & `app_icon_light_1024.png` / `app_icon_light_512.png` (Light) — Biểu tượng ứng dụng độ phân giải cao.
 
 ### 6.2 Bundled Fonts & Backdrop (`assets/fonts/`, `assets/backgrounds/`)
 - `assets/fonts/Hanken.woff2` & `assets/fonts/Inter.woff2` — Bộ font chính thức đi kèm trong repo.

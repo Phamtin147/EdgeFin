@@ -1,24 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 88" fill="none">
-  <defs>
-    <radialGradient id="efVoidW" cx="28%" cy="18%" r="88%">
-      <stop offset="0%" stop-color="#1A202C"/>
-      <stop offset="100%" stop-color="#07080A"/>
-    </radialGradient>
-    <linearGradient id="efRimW" x1="8" y1="8" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.32"/>
-    </linearGradient>
-    <linearGradient id="efAccentW" x1="28" y1="44" x2="54" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7DD3FC"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-  </defs>
-  <rect x="4" y="4" width="80" height="80" rx="22" fill="url(#efVoidW)" stroke="url(#efRimW)" stroke-width="1.5"/>
-  <rect x="27" y="25" width="34" height="7" rx="3.5" fill="#F7F8FA"/>
-  <rect x="27" y="40.5" width="25" height="7" rx="3.5" fill="url(#efAccentW)"/>
-  <rect x="27" y="56" width="34" height="7" rx="3.5" fill="#F7F8FA"/>
-  <rect x="27" y="25" width="8" height="38" rx="4" fill="#F7F8FA"/>
+  <rect x="4" y="4" width="80" height="80" rx="22" fill="#090A0D" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <path d="M26 25 H62 L57.5 31.5 H26 V25 Z" fill="#F7F8FA"/>
+  <path d="M26 40.75 H52 L48 47.25 H26 V40.75 Z" fill="#F7F8FA"/>
+  <path d="M26 56.5 H62 L57.5 63 H26 V56.5 Z" fill="#F7F8FA"/>
+  <circle cx="58" cy="44" r="3.8" fill="#34D399"/>
   <text x="102" y="49" fill="#F7F8FA" font-family="'Hanken Grotesk', 'Inter', system-ui, sans-serif" font-size="36" font-weight="500" letter-spacing="-1.2">EdgeFin</text>
   <text x="104" y="68" fill="#7DD3FC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="500" letter-spacing="2.2">ON-DEVICE AI · 0B CLOUD</text>
 </svg>
