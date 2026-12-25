@@ -1,6 +1,6 @@
 # <img src="assets/icons/layers.svg" width="28" height="28" alt="EdgeFin" /> EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing
 
-> **Vietnamese Title**: EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Ưu tiên Quyền riêng tư ứng dụng AI On-Device và Phân tích Thông báo Tự động  
+> **Vietnamese Title**: EdgeFin: Hệ thống quản lý chi tiêu cá nhân ưu tiên quyền riêng tư, ứng dụng AI trên thiết bị để phân tích thông báo theo sự kiện  
 > **Abbreviation**: `EdgeFin`  
 > **Institution**: FPT University — Quy Nhon Campus (`Software Engineering`)  
 > **Program**: Capstone Project (Khóa luận Tốt nghiệp — KLTN), Semester **Spring 2027**  

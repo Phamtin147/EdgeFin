@@ -22,7 +22,7 @@ EdgeFin
 ## 3. Vietnamese Title
 
 ```text
-EdgeFin: Hệ thống Quản lý Chi tiêu Cá nhân Ưu tiên Quyền riêng tư ứng dụng AI On-Device và Phân tích Thông báo Tự động
+EdgeFin: Hệ thống quản lý chi tiêu cá nhân ưu tiên quyền riêng tư, ứng dụng AI trên thiết bị để phân tích thông báo theo sự kiện
 ```
 
 ## 4. Description (Copy-Paste Ready for `insideuni.fpt.edu.vn`)
