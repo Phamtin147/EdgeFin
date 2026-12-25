@@ -345,3 +345,10 @@ Thiết kế đồng bộ 100% theo chuẩn **Glass Frost** (kết hợp Uberdes
    - Không dùng vòng tròn neon; lớp sương mờ WebGL tự tan tròn từ tâm ra rìa (`smoothstep` radial defog + mép khúc xạ nhẹ `edgeBand * 22px` kiểu `lucid`) làm lộ nền kính sắc nét.
 3. **Staggered UI Load Cascade (`1050 – 1650 ms`)**:
    - Lớp Splash tan mượt (`440 ms`), từng khối UI của màn hình chính hiện lần lượt: Header (`+0 ms`) → Hero Balance cuộn từ `0.00M → 18.45M` (`+30 ms`) → 3D Vault Card (`+80 ms`) → Action Pills (`+120 ms`) → Giao dịch (`+170 ms`, cách nhau `45 ms`) → Floating Dock trượt lên (`+320 ms`).
+
+### 10.4 Performance & Native Flutter Engineering Guardrails
+Để toàn bộ 12 hiệu ứng trên chạy mượt **60–120 fps** trên Android thật (cả Tier A 6GB+ lẫn Tier B 4GB RAM / Helio G99) và Web Admin:
+- **Không đo layout mỗi frame (Zero Layout Thrashing):** Cache tọa độ hình học các vùng kính (`cachedShapes` trên Web / `RenderBox` cached layout trên Flutter), chỉ cập nhật lại khi đổi tab, cuộn hoặc resize.
+- **Flutter Impeller Isolation:** Bọc từng card kính lớn (`Vault Card`, `Analytics Card`, `Floating Dock`) trong `RepaintBoundary` và tách riêng lớp nền shader tĩnh khỏi danh sách giao dịch cuộn (`ListView.builder`).
+- **WebGL Swap-Chain Hygiene (Web Admin / Demo):** Luôn đặt `preserveDrawingBuffer: false`, tái sử dụng mảng `Float32Array` thay vì cấp phát mới mỗi frame, và giới hạn `dpr <= 1.5` trên màn hình độ phân giải cao.
+- **Blur Budget theo phần cứng:** Giữ hiệu ứng `focus-reveal` + `blur` mượt trên **Tier A** (`>= 6 GB RAM` / Impeller Shader); trên **Tier B** (`4 GB RAM` / Helio G99) ưu tiên thuần `Transform` + `Opacity` để đảm bảo không tụt khung hình khi chạy song song AI On-Device.
