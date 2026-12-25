@@ -334,3 +334,14 @@ Mọi chuyển động trong EdgeFin tuân theo triết lý **Physical Spring & 
 
 ### 10.2 Accessibility & Reduced Motion (`MediaQuery.disableAnimations`)
 - Khi thiết bị bật **Reduce Motion** (`prefers-reduced-motion: reduce` trên Web hoặc `MediaQuery.of(context).disableAnimations` trên Android), tắt toàn bộ `translateY`, `blur`, `rotateY`, và nhịp thở ánh sáng nền — giữ lại fade opacity ngắn `150 ms` và cập nhật số dư tức thì.
+
+### 10.3 App Launch Splash & Staggered Cold-Start Choreography (`1.65 s` Total)
+Thiết kế dựa trên thông số `focus-reveal` của **Uberdesigner MCP** (`bezier: [0.22, 1, 0.36, 1]`, `stagger: 55–60ms`) kết hợp **WebGL Radial Glass Shockwave (`uW`)**:
+1. **Phase 1 (`0 – 420 ms`) — V5 Icon & Focus-Reveal Wordmark**:
+   - Biểu tượng kính lỏng V5 (`96×96`, `radius: 26px`) xuất hiện giữa màn hình (`scale 0.76 → 1.0`, `blur 10px → 0`, `520 ms`).
+   - 7 ký tự `EdgeFin` lấy nét lần lượt từ trái sang phải (`focus-reveal`: `opacity 0.12 → 1`, `translateX -6px → 0`, `scale 1.06 → 1`, `blur 9px → 0`, `stagger: 55 ms`), theo sau bởi dòng `ON-DEVICE AI · 0B CLOUD` (`delay: 360 ms`).
+2. **Phase 2 (`420 – 1470 ms`) — Radial Refractive Glass Shockwave**:
+   - Sóng khúc xạ WebGL (`uW = [214, 430, eased * 820, sin(π * wt)]`) bung tròn từ tâm icon V5 ra toàn màn hình trong `1050 ms`, đi kèm 2 vòng ánh kính đồng tâm (`scale 0.85 → 6.4`, lệch pha `120 ms`).
+3. **Phase 3 (`980 – 1650 ms`) — Staggered UI Load Cascade**:
+   - Lớp splash tan mờ (`480 ms`), từng khối UI của màn hình chính xuất hiện lần lượt: Header (`+0 ms`) → Hero Balance cuộn từ `0.00M → 18.45M` (`+30 ms`, `480 ms`) → 3D Vault Card (`+80 ms`) → Action Pills (`+120 ms`) → Danh sách giao dịch (`+170 ms`, cách nhau `45 ms/dòng`) → Floating Dock trượt lên từ đáy (`+320 ms`, `translateY 34px → 0`).
+- **Tương thích cả 2 chế độ**: Tự đổi bảng màu nền kính tối (`Obsidian`) và sứ sáng (`Porcelain`) đồng bộ theo theme hiện hành.
