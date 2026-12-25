@@ -1,223 +1,277 @@
 # EdgeFin — Master Design System (`DESIGN.md`)
-## Edition: **Titanium Noir — Celestial Vault** *(Obsidian × Porcelain Ivory × Sacred Gold)*
+## Edition: **Obsidian Liquid-Glass** *(Deep Charcoal Void × Brushed Light Refraction × Frosted Specular Glass)*
 
 > **Project**: `EdgeFin: Privacy-First Personal Expense Management via On-Device AI and Event-Driven Notification Parsing`  
-> **Platforms**: Flutter Mobile App (Android Material 3 Custom) & React/TypeScript Web Admin (MLOps Portal)  
-> **Visual Inspiration**: Apple Card Titanium × Porsche Design × *Stellar Blade (Elder Naytiba / Adam)* monumental contrast — **Abyssal Obsidian void illuminated by Porcelain Ivory and Sacred Gold filigree**.
+> **Scope**: 100% Pure Multi-Account Personal Finance on Android (Multiple Banks, E-Wallets, Cash; Automatic Internal Transfer Reconciliation; Zero Group Wallets)  
+> **Platforms**: Flutter Mobile App (Android Material 3 Custom + Impeller Fragment Shader) & React/TypeScript Web Admin (MLOps Portal)  
+> **Reference Prototype**: Verified live interactive WebGL Liquid-Glass prototype (4 tabs, 3D tilt vault card, live `NotificationListenerService` simulator, Offline Hybrid RAG).
 
 ---
 
-## 1. Aesthetic Philosophy & Core Pillars
+## 1. Aesthetic Philosophy & Anti-Slop Principles
 
-EdgeFin không đi theo phong cách app tài chính phẳng đại trà hay giao diện "AI tím hồng neon". Giao diện của EdgeFin phải mang lại **3 cảm giác ngay từ giây đầu tiên**:
+EdgeFin không đi theo phong cách app tài chính phẳng đại trà hay giao diện "AI tím hồng neon". Mọi màn hình phải đạt **3 tiêu chuẩn thẩm mỹ cốt lõi**:
 
-1. **Monumental Serenity (Uy nghiêm & Tĩnh lặng)**: Khoảng tối sâu (`#040406`), bố cục rộng thoáng, không nhồi nhét widget. Tiền bạc và dữ liệu cá nhân được đặt trong một *Két sắt Điện ảnh (Cinematic Vault)*.
-2. **Sculpted Contrast (Tương phản Điêu khắc)**: Sự đối lập sắc lẹm giữa **Abyssal Obsidian** (đen sâu), **Porcelain Ivory** (trắng sứ ấm cao quý) và **Sacred Gold Filigree** (đường chỉ vàng mảnh `0.75px–1px` + vòng ánh sáng Halo cực nhẹ).
-3. **Zero-Friction Precision (Chính xác Tuyệt đối)**: Mọi con số VND đều thẳng hàng `tabular-nums`, mọi phản hồi chạm đều có độ trễ mượt kiểu điện ảnh (`easeOutExpo`) và xúc giác (`HapticFeedback`).
+1. **Monolithic Obsidian Depth (Chiều sâu Kính Đen Nguyên Khối)**: Nền tối sâu `#07080A`–`#090A0D` kết hợp ảnh hậu cảnh ánh sáng chải chéo (`bg_liquid_glass_dark.jpg`) tạo cảm giác không gian vật lý thực, không phẳng lì.
+2. **Physical Liquid-Glass Refraction (Khúc Xạ Kính Lỏng Thực)**: Các bề mặt chính (Hero Vault Card, nút hành động `OCR Hóa đơn` / `Giọng nói`, KPI Card, thanh Dock nổi) sử dụng kính mờ khúc xạ viền (`bevel refraction`) + viền sáng specular theo góc chiếu ánh sáng + tán sắc sắc sai nhẹ ở mép cong.
+3. **Zero-Friction Precision (Chính xác & Tĩnh lặng)**: Tập trung tuyệt đối vào con số VND thẳng hàng (`tabular-nums`), phân cấp thị giác rõ ràng bằng độ sáng trắng (100% → 58% → 36%), chỉ dùng màu nhấn cho trạng thái tài chính và quyền riêng tư (`0B Cloud`).
 
-### Strict Anti-Slop Rules (Cấm tuyệt đối cho mọi AI & Developer)
-- **KHÔNG** dùng gradient tím / hồng / xanh neon kiểu "AI magic".
-- **KHÔNG** dùng emoji (`🍔`, `☕`, `💰`) thay cho icon UI hoặc icon danh mục.
-- **KHÔNG** dùng drop-shadow nặng hoặc màu trắng `#FFFFFF` chói gắt trên nền tối (luôn dùng Porcelain Ivory `#F4F1EA` / `#EAE5DA`).
-- **KHÔNG** nhồi quá 5 mục ở Bottom Navigation hoặc dùng > 2 màu nhấn trên cùng 1 màn hình.
-- **KHÔNG** hiển thị tiền tệ mà thiếu `FontFeature.tabularFigures()` / `tabular-nums`.
+### Strict Anti-Slop Rules (Bắt buộc tuyệt đối)
+- **KHÔNG** dùng gradient tím/hồng/neon kiểu "AI magic" làm nền chính.
+- **KHÔNG** dùng emoji (`🍔`, `☕`, `💰`, `🚀`) thay cho icon UI, icon danh mục, hoặc tiêu đề.
+- **KHÔNG** đặt quá 4 mục trong Floating Bottom Dock (giữ đúng 4 tab cốt lõi: `Tổng quan`, `Phân tích`, `Trợ lý AI`, `Bảo mật`).
+- **KHÔNG** hiển thị tiền tệ thiếu `FontFeature.tabularFigures()` / `font-variant-numeric: tabular-nums`.
+- **KHÔNG** dùng `pow(0.0, y)` chưa chặn cận dưới trong shader GLSL/Impeller (bắt buộc `max(ed, 1e-4)` để tránh lỗi `NaN` đổ khung chữ nhật đen giữa card lớn).
 
 ---
 
-## 2. Color System & 60–28–9–3 Proportions
+## 2. Color System & Area Proportions (`60 – 28 – 8 – 4`)
 
-### 2.1 Primary Theme: **The Nest Obsidian — High-Contrast Dark (Mặc định)**
+### 2.1 Primary Dark Theme — **Obsidian Liquid-Glass (Mặc định)**
 
-| Layer | Tỉ lệ diện tích | Token Name | Hex / Value | Công dụng |
+| Layer | Tỉ lệ diện tích | Token Name | Value (Hex / RGBA) | Công dụng |
 | :--- | :---: | :--- | :--- | :--- |
-| **Pitch Void Canvas** | **60%** | `bg.canvas` | `#000000` / `#030305` | Nền đen tuyệt đối tạo tương phản điện ảnh cực gắt |
-| **Sculpted Obsidian** | **28%** | `bg.surface` | `#0B0C10` | Card sổ giao dịch, Bottom Sheet, AI Card |
-| | | `bg.surfaceElevated` | `#12141B` | Hero Titanium Vault Card, Modal |
-| | | `border.hairline` | `#272A36` | Viền mảnh sắc nét `1px` |
-| **Molten Sacred Gold & Porcelain** | **9%** | `brand.gold` | `#EAB308` | Vàng kim loại sắc rực, biểu đồ chính, active tab, Logo |
-| | | `brand.goldLight` | `#FFE082` | Rim-light cạnh trên thẻ Hero, tia sáng Halo |
-| | | `brand.goldDeep` | `#9A6B16` | Gradient shadow kim loại vàng sâu |
-| | | `brand.porcelain` | `#FAF8F2` | Chữ số dư chính, tiêu đề lớn sắc lẹm trên nền `#000000` |
-| **Celestial AI & Status** | **3%** | `ai.celestial` | `#38BDF8` | Điểm cắt lạnh cho `100% On-Device`, `SQLCipher Verified`, OCR/Voice |
-| | | `status.income` | `#10B981` | Thu nhập (Credit), chấm trạng thái Offline Ready |
+| **Deep Void Canvas** | **60%** | `bg.void` | `#07080A` | Nền ngoài cùng / khung cửa sổ |
+| | | `bg.screen` | `#090A0D` | Nền gốc bên dưới lớp WebGL/Backdrop |
+| | | `bg.canvasGradient` | `radial-gradient(circle at 30% 20%, #141820 0%, #07080A 65%)` | Hào quang tối cực nhẹ trên Web/Desktop |
+| **Frosted Glass & Surface** | **28%** | `glass.tint` | `rgb(17, 18, 22)` (`vec3(0.065, 0.072, 0.088)`) | Màu pha kính mờ trong shader (`tint: 0.20–0.24`) |
+| | | `glass.fillOverlay` | `linear-gradient(145deg, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.07) 100%)` | Lớp phủ ánh kính chéo trên DOM/Flutter |
+| | | `surface.row` | `rgba(255, 255, 255, 0.035)` | Nền dòng giao dịch (hover `0.075`) |
+| | | `surface.panel` | `rgba(255, 255, 255, 0.050)` | Nền card phụ không cần shader nặng |
+| | | `surface.sheet` | `rgba(16, 18, 24, 0.96)` | Bottom Sheet (OCR, Voice, AI Parse Inspector) |
+| | | `surface.toast` | `rgba(14, 16, 22, 0.88)` + `blur(22px)` | Banner giả lập/nhận `NotificationListenerService` |
+| | | `border.hairline` | `rgba(255, 255, 255, 0.11)` | Viền mảnh mặc định `1px` |
+| | | `border.glassRim` | `rgba(255, 255, 255, 0.22–0.26)` | Viền sáng cạnh trên `inset 0 1px 0` |
+| **Typography & Neutral Ink** | **8%** | `text.primary` | `#F7F8FA` / `#FFFFFF` | Số dư Hero, tên merchant, tiêu đề chính |
+| | | `text.secondary` | `rgba(255, 255, 255, 0.58)` | Nhãn phụ, tên tài khoản, số tiền chi thường |
+| | | `text.dim` | `rgba(255, 255, 255, 0.36)` | Thời gian, gợi ý thao tác (`Chạm để đổi ví`) |
+| **Semantic & Privacy Accents** | **4%** | `accent.celestial` | `#7DD3FC` (soft bg `rgba(125,211,252,0.14)`, border `0.34`) | Chuyển khoản nội bộ, ZK Sync, biểu đồ thanh, hành động phụ |
+| | | `accent.indigo` | `#818CF8` | Điểm cuối gradient thanh cơ cấu chi tiêu (`#38BDF8 → #818CF8`) |
+| | | `status.emerald` | `#34D399` (text `#6EE7B7`, bg `rgba(52,211,153,0.14)`) | Badge `0B Cloud / Offline`, thu nhập, mô hình AI `ACTIVE`, trace RAG |
+| | | `status.rose` | `#FB7185` (text `#FDA4AF`, bg `rgba(251,113,133,0.10)`, border `0.30`) | Cảnh báo bất thường Isolation Forest, tổng chi tiêu |
+| | | `status.amber` | `#FBBF24` | Giao dịch độ tin cậy thấp (`confidence < 0.85`) cần user xác nhận |
 
-### 2.2 Secondary Theme: **Seraphic Porcelain — High-Contrast Light Mode**
-Lấy cảm hứng trực tiếp từ bộ giáp cánh sứ trắng & đường chỉ vàng thánh kim của Adam (*Stellar Blade*):
-- **Canvas (60%)**: `#F7F5F0` *(Porcelain Ivory sáng thanh khiết)*
-- **Surface (28%)**: `#FFFFFF` *(viền mảnh `#E2DDD2`)* + **Hero Vault Card giữ nền Đen Tuyền `#050507` viền vàng rực `#EAB308` + Halo nhẹ** (tạo độ tương phản kịch tính nhất trong mọi app Light Mode).
-- **Brand Primary (9%)**: `#050507` *(Obsidian Ink)* + `#C89216` *(Burnished Sacred Gold sắc nét)*.
-- **AI Accent (3%)**: `#0284C7` *(Celestial Cobalt)* / `#059669` *(Emerald Offline)*.
-
-### 2.3 Semantic Financial Tokens (Dùng chung)
-| Semantic Role | Dark Mode (Text / Soft Bg / Border) | Light Mode (Text / Soft Bg / Border) | Quy tắc sử dụng |
-| :--- | :--- | :--- | :--- |
-| **Income (Credit)** | `#34D399` / `#06281E` / `#0F5132` | `#047857` / `#ECFDF5` / `#A7F3D0` | Tiền vào, hoàn tiền, lương |
-| **Expense (Debit)** | `#F4F1EA` / *Transparent* | `#111114` / *Transparent* | Khoản chi thường (giữ trung tính, không tô đỏ) |
-| **Anomaly / Overshoot** | `#F87171` / `#260F12` / `#5C1D24` | `#B91C1C` / `#FEF2F2` / `#FECACA` | Chi bất thường, trùng giao dịch, vượt ngân sách |
-| **Low Confidence (`<0.85`)** | `#F2D794` / `#241D0E` / `#5A461C` | `#B45309` / `#FFFBEB` / `#FDE68A` | Giao dịch AI cần user xác nhận 1 chạm |
-| **Text Hierarchy (Dark)** | Primary `#F4F1EA` · Secondary `#9E9CA4` · Muted `#5B5963` | Primary `#111114` · Secondary `#57534E` · Muted `#9C968E` | Đảm bảo độ tương phản WCAG `>= 4.5:1` |
-
----
-
-## 3. Cinematic Lighting & Material Rules
-
-1. **Halo Ambient Glow (Vòng Hào Quang Tiết Chế)**:
-   - Chỉ xuất hiện duy nhất ở **02 vị trí**: phía sau **Hero Balance Card** (Dashboard) và **Offline AI Listening Orb** (AI Tab).
-   - Công thức: Radial gradient vàng nhạt `rgba(242, 215, 148, 0.12)` tâm mờ dần ra `0%` trong bán kính `180px`, kết hợp 1 đường cung tròn (`Halo Arc`) mảnh `0.75px` màu `rgba(216, 180, 103, 0.22)`.
-2. **Brushed Titanium Rim-Light**:
-   - Card chính dùng border gradient từ trên xuống dưới: `top: rgba(242, 215, 148, 0.35)` → `mid: rgba(255, 255, 255, 0.08)` → `bottom: rgba(255, 255, 255, 0.02)`.
-3. **Gyroscope Specular Sheen (Flutter Mobile)**:
-   - Trên màn hình Dashboard, Hero Card có lớp ánh sáng nghiêng `4% opacity` trượt mềm theo cảm biến nghiêng (`sensors_plus`), tạo cảm giác cầm tấm thẻ kim loại thật.
-4. **Floating Frosted Dock**:
-   - Bottom Navigation dạng viên thuốc nổi (`margin: 16px`, `radius: 28px`), nền `rgba(13, 14, 18, 0.82)` + `BackdropFilter(sigmaX: 24, sigmaY: 24)` + viền mảnh `rgba(216, 180, 103, 0.18)`.
-5. **Architectural Surface Backdrops (Nền tối giản cho mọi Component lớn — Chống Dark Mode phẳng lì)**:
-   - Mọi card/component lớn (`height >= 140dp`) không bao giờ chỉ đổ màu đen đặc phẳng mà phải có một lớp **SVG / Flutter `CustomPainter` backdrop** siêu mảnh (`strokeWidth: 0.6–0.8`, opacity `6%–14%`, tuyệt đối không tranh chấp độ đọc với chữ):
-     - **Hero Balance Card**: Vòng cung đồng tâm *Celestial Halo Astrolabe* + đường chéo ánh kim mảnh góc trên phải.
-     - **Report / Analytics Card**: Lưới chấm/kẻ *Swiss Precision Micro-Grid* mờ dần ra viền (radial mask).
-     - **Budget / Burn-Rate Card**: Cung vạch chia *Horology Radial Ticks* (mặt đồng hồ Thụy Sĩ) ở góc phải.
-     - **Offline AI RAG Card**: Mạng nút *HNSW Vector Lattice* mảnh ánh `#38BDF8` mờ góc trên phải.
-6. **App Screen Philosophy Background & Frosted Glass (`assets/backgrounds/`)**:
-   - **Nền mặc định chính thức — `Wealth Steps` (Bậc Thang Tài Sản & Vòng Hào Quang)**: 5 trụ bậc thang tăng trưởng ánh vàng *Sacred Gold* vươn lên từ trái sang phải dưới vòng hào quang, áp dụng hiệu ứng xóa phông nhẹ (*Soft Depth-of-Field*, `blur: 1.4px`, fill `12%–13%`, stroke `18%–22%`) để nền lùi hẳn về hậu cảnh êm mắt — triết lý *Tích lũy kỷ luật từng bước tạo nên tự do tài chính*.
-   - **Tùy chọn phụ**: `Sovereign Coin` (Đồng Xu Vàng) và `Chronos Hourglass` (Đồng Hồ Cát).
-   - **Bắt buộc dùng Frosted Glass thật (KHÔNG dùng transparency thô)**: Mọi card nằm trên nền phải bọc `ClipRRect` + `BackdropFilter(sigmaX: 22, sigmaY: 22)` (CSS: `backdrop-filter: blur(22px) saturate(140%)`) với nền `rgba(11, 12, 16, 0.72)` (Dark) / `rgba(255, 255, 255, 0.76)` (Light) và viền sáng cạnh trên `inset 0 1px 0 rgba(255,255,255,0.08)` để nền phía sau chỉ tán xạ ánh sáng mờ sang trọng, tuyệt đối không lộ nét sắc xuyên qua chữ.
+### 2.2 Quy tắc Màu Tài chính (Semantic Financial Rules)
+- **Chi tiêu thường (Debit)**: Hiển thị trung tính `rgba(255, 255, 255, 0.88)` (không tô đỏ chói gây lo âu trên danh sách dài).
+- **Thu nhập (Credit)**: `#34D399` (Emerald).
+- **Chuyển khoản nội bộ (Internal Transfer — VCB ↔ MoMo ↔ MB)**: `#7DD3FC` (Celestial Sky) kèm tag `Chuyển nội bộ`, **tự động loại trừ** khỏi tổng chi tiêu và biểu đồ cơ cấu.
+- **Cảnh báo bất thường (Anomaly / Duplicate Charge)**: `#FB7185` (Rose) với nền kính đỏ mờ `rgba(251, 113, 133, 0.10)` viền `rgba(251, 113, 133, 0.30)`.
 
 ---
 
-## 4. Brand Logo & Asset Specification
+## 3. Background Asset & Ambient Lighting Specification
 
-### 4.1 Logo Concept — **"Celestial Halo E"**
-- **Biểu tượng**: Chữ `E` hình học sắc cạnh được điêu khắc bởi 3 nét vát kim loại (tượng trưng cho *Event-Driven · Edge AI · Encrypted Vault*), lồng trong một vòng **Halo mảnh hở nét** kiểu vương miện/hào quang tối giản.
-- **Màu chuẩn**: Sacred Gold (`#F2D794` → `#C59B48`) trên nền Abyssal Obsidian (`#040406`).
-- **Biến thể bắt buộc trong `assets/brand/`**:
-  - `logo_mark.svg` — Biểu tượng thuần (tỷ lệ 1:1).
-  - `logo_wordmark.svg` — Biểu tượng + chữ `EDGEFIN` viết hoa tracking rộng (`0.22em`, font `Cinzel` / `Cormorant Garamond` SemiBold).
-  - `app_icon_foreground.png` (`1024×1024`, safe zone 66%) + `app_icon_background.png` (`#040406`) cho Android Adaptive Icon.
-  - `ic_stat_edgefin.xml` — Monochrome trắng 100% cho thanh trạng thái Android `NotificationListenerService`.
+### 3.1 Official Backdrop Asset
+- **File lưu trong repo**: [`assets/backgrounds/bg_liquid_glass_dark.jpg`](../assets/backgrounds/bg_liquid_glass_dark.jpg)
+- **Đặc tính thị giác**: Ảnh ánh sáng chải chéo tông xám bạc – đen than (brushed diagonal light sweep) giúp cạnh vát của mọi thẻ kính lỏng bắt sáng tự nhiên mà không gây rối mắt sau chữ.
 
-### 4.2 Iconography & Bank Assets (`assets/`)
-- **System Icons**: Dùng duy nhất **`lucide_icons_flutter`** (mobile) & **`lucide-react`** (web-admin), độ dày nét đồng nhất `1.5px` (thanh mảnh, sang trọng).
-- **12 Category Icons (`assets/icons/categories/*.svg`)**: Đường nét mảnh `1.5px` màu Porcelain/Gold nằm trong vòng tròn nền `#15171E` viền mảnh `#262833` — tuyệt đối không tô 12 màu cầu vồng chói mắt.
-- **12+ Bank & E-Wallet Badges (`assets/banks/*.svg`)**: `vcb`, `tcb`, `mb`, `bidv`, `vietinbank`, `acb`, `tpbank`, `vpbank`, `sacombank`, `momo`, `zalopay`, `shopeepay`, `generic_bank` — bo góc `6px`, kích thước chuẩn `18×18px` gắn gọn ở góc dưới phải avatar giao dịch.
-
----
-
-## 5. Typography & VND Formatting Rules
-
-| Role | Font Family | Weight & Style | Size / Line-Height | Usage |
-| :--- | :--- | :--- | :--- | :--- |
-| **Brand / Editorial Display** | `Cormorant Garamond` (hoặc `Cinzel`) | SemiBold (`600`), tracking `0.06em` | `24px–28px / 1.2` | Wordmark `EDGEFIN`, lời chào Dashboard, Splash |
-| **Hero Financial Balance** | `IBM Plex Sans` | SemiBold (`600`), `tabular-nums`, tracking `-0.8px` | `36px / 1.15` | Tổng số dư (`18.450.000 ₫`) |
-| **Section Title** | `Be Vietnam Pro` | SemiBold (`600`), tracking `-0.2px` | `17px / 1.3` | Tiêu đề mục (Giao dịch gần đây, Dự báo) |
-| **Transaction & UI Body** | `Be Vietnam Pro` | Medium (`500`) / Regular (`400`) | `14px–15px / 1.5` | Tên thương hiệu, nội dung chat AI tiếng Việt |
-| **Financial Numbers (List)** | `IBM Plex Sans` | Medium (`500`), `tabular-nums` | `15px / 1.2` | `-65.000 ₫`, `+15.000.000 ₫` |
-| **Micro-Label / Telemetry** | `JetBrains Mono` | Medium (`500`), Uppercase, tracking `0.14em` | `10px–11px / 1.2` | `ON-DEVICE • 0B CLOUD`, `SQLCIPHER`, `VCB AUTO` |
-
-### Quy tắc hiển thị tiền VND
-- Luôn dùng dấu chấm phân cách hàng nghìn + khoảng trắng không ngắt + `₫`: **`18.450.000 ₫`**, **`-65.000 ₫`**, **`+12.500.000 ₫`**.
-- Trên trục biểu đồ hẹp: rút gọn thành `18,4tr`, `450k` (không hiển thị `18450000` dính liền).
+### 3.2 Framing, Blur Pyramid & Breathing Motion
+- **Canvas Overscan**: Cộng thêm `+80px` mỗi chiều (`bw = W + 80`, `bh = H + 80`) để khi shader khúc xạ lệch tọa độ ở sát mép màn hình không bị lộ viền clamp.
+- **Image Cover & Anchor**:
+  - Tỉ lệ phóng nền: `cover = 1.45×` (so với `max(bw / img.w, bh / img.h)`).
+  - Điểm neo (anchor): `ox = 0.22`, `oy = 0.85` (đưa vệt sáng chéo đi qua góc trên phải Hero Balance, cắt chéo qua Vault Card và chạm nhẹ cạnh dưới Dock).
+- **Luminance Multiplier**: `uDim = 1.32` (nâng nhẹ tương phản vệt sáng trên màn OLED mà vẫn giữ vùng tối sâu).
+- **3-Pass Multi-Scale Blur Pyramid (cho texture mờ `uB`)**:
+  - Hạ tỉ lệ liên tiếp qua 3 bước `[÷4, ÷10, ÷20]` (`imageSmoothingQuality = 'high'`), sau đó lấy mẫu 9 điểm tròn (`R = 7px`, góc bước `0.698 rad`) ra canvas `bw/4 × bh/4`.
+- **Ambient Breathing Offset (nhịp thở ánh sáng chậm)**:
+  - `offX = sin(t * 0.55) * 9.0` px
+  - `offY = cos(t * 0.45) * 7.0 - 6.0` px
+  - Tạo cảm giác bề mặt kính sống động rất tinh tế, gần như vô thức, không gây xao nhãng.
 
 ---
 
-## 6. Layout, Spacing & Component Blueprints
+## 4. Liquid-Glass Refraction Shader Specification (WebGL & Flutter Impeller)
 
-- **Spacing Scale (4pt Grid)**: `4`, `8`, `12`, `16`, `20`, `24`, `32`, `40`.
-- **Screen Horizontal Padding**: `20px` (rộng thoáng chuẩn luxury thay vì `12px` chật chội).
-- **Border Radius**: Hero Card `24px` · Standard Card `16px` · Input/Button `14px` · Pill Badge `999px`.
-- **Touch Target**: Mọi nút bấm tối thiểu `48×48dp`.
+### 4.1 Core Geometry & Optical Formula
+Mỗi bề mặt kính (`card`, `pill`, `dock`) được truyền vào shader dưới dạng hình chữ nhật bo góc SDF:
+```glsl
+float sd(vec2 p, vec2 b, float r) {
+  vec2 q = abs(p) - b + r;
+  return min(max(q.x, q.y), 0.0) + length(max(q, 0.0)) - r;
+}
 
-### 6.1 Hero Balance Vault Card (Dashboard)
-- Kích thước rộng full (`padding: 20px`), nền `#121319` với rim-light vàng cạnh trên và đường **Halo Arc mảnh** mờ phía góc trên phải.
-- Góc trên trái: nhãn micro `TOTAL BALANCE` (muted) + nút mắt ẩn/hiện số dư.
-- Góc trên phải: pill `● ON-DEVICE • OFFLINE` (chấm `#34D399`, chữ `JetBrains Mono` `10px`).
-- Giữa: Số dư lớn `18.450.000 ₫` màu Porcelain `#F4F1EA` + biểu đồ sparkline dự báo 30 ngày màu Sacred Gold `#D8B467` mảnh `1.75px`.
-- Đáy thẻ: 2 cột gọn (`Thu tháng này` / `Chi tháng này`) ngăn bởi vạch đứng mảnh `1px #23252F`.
-
-### 6.2 Transaction Row (Ledger)
-- Không bọc mỗi dòng trong 1 card dày; gom theo nhóm ngày (`HÔM NAY · 12 TH12`) trong 1 container `#0D0E12` viền mảnh, các dòng cách nhau bằng hairline divider `0.5px rgba(255,255,255,0.06)`.
-- Trái: Icon danh mục tròn `40×40px` + badge logo ngân hàng `16×16px`.
-- Giữa: Tên thương hiệu chuẩn hóa (`Highlands Coffee`) + dòng phụ (`14:20 · VCB Auto`). Nếu `confidence < 0.85` hiện chấm vàng nhỏ bấm sửa 1 chạm (kích hoạt Active Learning).
-- Phải: Số tiền `tabular-nums` căn phải (`-65.000 ₫`).
-
-### 6.3 Offline AI Assistant Bubble (Hybrid RAG)
-- Câu hỏi của user: bong bóng mảnh nền `#1A1C24` viền `#2A2D39`.
-- Câu trả lời AI: thẻ nền `#0D0E12` viền cạnh trên ánh vàng `#D8B467`, header nhỏ `SQLCIPHER VERIFIED · 0B CLOUD`, con số tổng kết cỡ `24px` màu `#F2D794`, bên dưới là 2–3 dòng trích dẫn giao dịch gốc bấm vào mở chi tiết được.
-- Thanh nhập liệu đáy: tích hợp sẵn 2 nút tròn tinh tế **Scan Receipt (OCR)** và **Voice (Offline STT)**.
-
----
-
-## 7. Motion & Haptics Specification
-
-| Interaction | Duration | Curve | Haptic |
-| :--- | :---: | :--- | :--- |
-| Button / Chip Tap | `150 ms` | `Curves.easeOut` | `HapticFeedback.lightImpact()` |
-| Bottom Sheet / OCR Modal | `320 ms` | `Curves.easeOutExpo` | `HapticFeedback.selectionClick()` |
-| Tab Switch / Balance Reveal | `240 ms` | `Curves.easeInOutCubic` | None |
-| AI Confirm / Active Learning Save | `280 ms` | `Curves.easeOutBack` | `HapticFeedback.mediumImpact()` |
-
----
-
-## 8. Implementation Tokens Export (Flutter & Tailwind Quick Reference)
-
-### Flutter (`mobile/lib/core/theme/edgefin_tokens.dart`)
-```dart
-abstract final class EdgeFinColors {
-  // Primary Dark — The Nest Obsidian (High-Contrast)
-  static const canvas = Color(0xFF000000);
-  static const surface = Color(0xFF0B0C10);
-  static const surfaceElevated = Color(0xFF12141B);
-  static const hairline = Color(0xFF272A36);
-
-  // Molten Sacred Gold & Porcelain Ivory
-  static const sacredGold = Color(0xFFEAB308);
-  static const sacredGoldLight = Color(0xFFFFE082);
-  static const sacredGoldDeep = Color(0xFF9A6B16);
-  static const porcelain = Color(0xFFFAF8F2);
-
-  // Celestial AI & Semantic
-  static const aiCelestial = Color(0xFF38BDF8);
-  static const income = Color(0xFF10B981);
-  static const anomaly = Color(0xFFF87171);
-  static const textSecondary = Color(0xFFA1A1AA);
-  static const textMuted = Color(0xFF52525B);
-
-  // Secondary Light — Seraphic Porcelain
-  static const lightCanvas = Color(0xFFF7F5F0);
-  static const lightSurface = Color(0xFFFFFFFF);
-  static const lightHairline = Color(0xFFE2DDD2);
-  static const lightObsidian = Color(0xFF050507);
-  static const lightGold = Color(0xFFC89216);
+float bev(float d, float z) {
+  if (d <= 0.0) return 0.0;
+  if (d >= z) return z;
+  return sqrt(d * (2.0 * z - d));
 }
 ```
 
-### Web Admin MLOps (`web-admin/src/styles/tokens.css`)
+### 4.2 Anti-NaN Guard (Bắt buộc 100% trên mọi GPU/Driver)
+Ở phần lõi phẳng của card lớn (`-D >= z`), `h0 = z` dẫn đến `dp = h0 / z = 1.0` và `1.0 - dp = 0.0`. Trong GLSL ES 1.00 / ANGLE D3D11 / một số driver di động, `pow(0.0, y)` trả về `NaN` và biến toàn bộ lõi card thành hình chữ nhật đen đặc. **Bắt buộc dùng cận dưới `1e-4`**:
+```glsl
+float dp = h0 / z;
+float ed = max(1.0 - dp, 1e-4);                          // Anti-NaN guard
+vec2  s  = px - l * e.x * dp - gr * e.w * pow(ed, 1.2);  // Refraction UV offset
+vec2  ca = N.xy * 6.5 * pow(ed, 1.5);                    // Subtle RGB chromatic aberration
+vec3  sh = vec3(T(uS, s + ca).r, T(uS, s).g, T(uS, s - ca).b) * uDim;
+vec3  bl = vec3(T(uB, s + ca).r, T(uB, s).g, T(uB, s - ca).b) * uDim;
+vec3  gc = mix(sh, bl, p.z * (1.0 - 0.52 * ed * ed));
+gc = mix(gc, vec3(0.065, 0.072, 0.088), p.w) + e.y;      // Frosted tint + lift
+
+float t1 = pow(max(dot(n2,  Ld), 1e-4), 3.0);            // Primary directional specular
+float t2 = pow(max(dot(n2, -Ld), 1e-4), 4.0);            // Counter-edge rim highlight
+gc += pow(ed, 2.5) * (t1 * 0.32 + t2 * 0.18);
+gc += pow(max(1.0 - N.z, 1e-4), 3.0) * 0.06;
+float rim = smoothstep(2.4, 0.6, abs(D + 1.4));
+gc += rim * (0.06 + 0.44 * t1 + 0.24 * t2);
+```
+
+### 4.3 Glass Component Uniform Presets
+
+| Component Type | `radius (r)` | `blur (p.z)` | `tint (p.w)` | `mag (e.x)` | `lift (e.y)` | `bev (e.z)` | `bend (e.w)` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Hero Vault Card & Large Panel** (`card`) | `36 px` | `0.80` | `0.20` | `0.045` | `0.050` | `34 px` | `66 px` |
+| **Action Pill & KPI Card** (`pill`) | `28–32 px` | `0.88` | `0.24` | `0.045` | `0.040` | `24 px` | `48 px` |
+| **Floating Bottom Dock** (`dock`) | `33 px` | `0.88` | `0.24` | `0.045` | `0.040` | `24 px` | `48 px` |
+
+### 4.4 Hardware-Tier Adaptation cho Android Flutter (Tier A vs Tier B)
+- **Tier A (`>= 6 GB RAM`, GPU hiện đại — Snapdragon 7+/8, Dimensity 8000+)**:
+  - Chạy trực tiếp Flutter **Impeller Fragment Shader** (`FragmentProgram.fromAsset('shaders/liquid_glass.frag')`) tái hiện đúng công thức SDF + bevel refraction + chromatic aberration ở 60fps.
+  - Kết hợp `sensors_plus` (gyroscope) nghiêng nhẹ Vault Card `±6°` theo cổ tay.
+- **Tier B (`4 GB RAM`, máy yếu như Helio G99 / Snapdragon 680)**:
+  - Tự động hạ cấp êm ái sang `ClipRRect` + `BackdropFilter(sigmaX: 18, sigmaY: 18)` + lớp phủ `LinearGradient` (`rgba(255,255,255,0.11 → 0.02 → 0.07)`) + viền sáng `1px rgba(255,255,255,0.22)` — giữ nguyên 90% cảm giác thẩm mỹ nhưng giảm tải GPU tối đa, đảm bảo 60fps mượt và chừa RAM cho AI On-Device (`PhoBERT/XLM-R INT8`).
+
+---
+
+## 5. Typography & Vietnamese VND Formatting
+
+| Role | Font Family | Weight | Size / Line-Height | Tracking | Usage |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Hero Balance** | `Hanken Grotesk` | `300` (Light) | `62 px / 1.04` | `-0.045em` | Tổng số dư (`18.45M ₫`) |
+| **Hero Unit (`M ₫`)** | `Hanken Grotesk` | `400` (Regular) | `28 px / 1.04` | `0` | Đơn vị cạnh số dư lớn |
+| **Vault Card Balance** | `Hanken Grotesk` | `400` (Regular) | `26 px / 1.15` | `-0.02em` | Số dư chi tiết (`18.450.000 ₫`) |
+| **KPI Metric Value** | `Hanken Grotesk` | `500` (Medium) | `24 px / 1.15` | `-0.02em` | `17.00M`, `285k` trên tab Phân tích |
+| **Card & Sheet Title** | `Hanken Grotesk` | `500` (Medium) | `20 px / 1.2` | `-0.01em` | `Tổng 4 tài khoản`, tiêu đề Bottom Sheet |
+| **Action Pill & Row Title** | `Hanken Grotesk` | `500` (Medium) | `16–17 px / 1.25` | `0` | `OCR Hóa đơn`, `Giọng nói`, `Highlands Coffee` |
+| **UI Body & RAG Chat** | `Inter` | `400 / 500` | `13.5–14 px / 1.48` | `0` | Nội dung hội thoại AI, mô tả cài đặt |
+| **Section Header** | `Inter` | `600` (SemiBold) | `13 px / 1.2` | `+0.04em` | Uppercase muted (`GIAO DỊCH TỰ ĐỘNG GẦN ĐÂY`) |
+| **Metadata & Tags** | `Inter` | `400 / 600` | `11–12.5 px / 1.3` | `0` | Thời gian, nguồn ngân hàng, badge `0B Cloud` |
+| **AI / SQL Telemetry** | `JetBrains Mono` / System Mono | `500` | `10.5–11.5 px / 1.5` | `0` | Trace RAG (`SQL 1.2ms · HNSW 3.8ms · 0B Cloud`), JSON Inspector |
+
+### Quy tắc định dạng tiền Việt Nam (`VND`)
+- Luôn bật `tabular-nums` (`FontFeature.tabularFigures()` trong Flutter).
+- **Dạng đầy đủ**: Dấu chấm phân cách hàng nghìn + khoảng trắng + `₫` → **`18.450.000 ₫`**, **`185.000 ₫`**.
+- **Dạng rút gọn (Hero / Danh sách nhanh / KPI)**: `18.45M ₫`, `-65k`, `-120k`, `285k/ngày`.
+
+---
+
+## 6. Iconography & Visual System
+
+- **Bộ icon chuẩn**: **Phosphor Icons** (`phosphor_flutter` cho Android, `@phosphor-icons/react` hoặc SVG chuẩn `viewBox="0 0 256 256"` cho Web Admin), nét đều mảnh hiện đại, kích thước chuẩn:
+  - Dock navigation: `21 × 21 px`
+  - Action pills (`OCR Hóa đơn`, `Giọng nói`): `20 × 20 px`
+  - Transaction category box: icon `18 × 18 px` đặt trong khung vuông bo góc `38 × 38 px`, `radius: 13 px`, nền `rgba(255,255,255,0.07)`, viền `1px rgba(255,255,255,0.10)`.
+  - Contactless / Vault symbol: `26 × 26 px`.
+- **Cấm tuyệt đối**: Không dùng emoji làm icon UI hoặc icon danh mục; không vẽ SVG ad-hoc méo mó.
+
+---
+
+## 7. Layout Geometry, Spacing & Motion Physics
+
+### 7.1 Viewport & Spacing Grid (4pt Base)
+- **Mobile Design Frame**: `428 × 912 dp` (tỉ lệ điện thoại chuẩn hiện đại), padding ngang màn hình `24 px`.
+- **Status Bar**: Chiều cao `54 px`, padding `22px 32px 0`; bên phải đặt pill `● 0B Cloud` (hoặc `● ZK Sync`).
+- **Dynamic Island / Live Status Pill**:
+  - Trạng thái nghỉ: `126 × 36 px`, `radius: 18 px`.
+  - Trạng thái hoạt động (AI vừa phân loại xong / cập nhật Active Learning): nở mượt sang `248 × 40 px` (`cubic-bezier(0.22, 1, 0.36, 1)`, `350 ms`) đồng thời **làm mờ `.status-bar` về `opacity: 0`** để tuyệt đối không đè chữ lên badge `0B Cloud`.
+
+### 7.2 Core Component Dimensions
+
+| Component | Dimensions | Radius | Motion / Interaction |
+| :--- | :--- | :---: | :--- |
+| **3D Multi-Account Vault Card** | `width: 100%`, `height: 206 px`, `padding: 22px 24px` | `36 px` | `perspective: 900px`, nghiêng theo chuột/gyro `rotateX ±7°`, `rotateY ±8°`, specular radial light `--mx/--my`, chạm hoặc vuốt đổi giữa 5 ví (`Tổng 4 tài khoản`, `VCB`, `MoMo`, `MB Bank`, `Tiền mặt`). |
+| **Vault Pagination Dots** | `6 × 6 px` (active `20 × 6 px`) | `99 px` | Transition `width 250ms` |
+| **Quick Action Glass Pills** | 2 cột `1fr 1fr`, `gap: 14 px`, `height: 64 px` | `32 px` | Press scale `0.96` (`140ms ease`) + `HapticFeedback.lightImpact()` |
+| **Transaction Row** | `padding: 12px 14px`, `gap: 8 px` giữa các dòng | `20 px` | Press scale `0.985`, chạm mở Bottom Sheet **AI Parse Inspector + Active Learning** |
+| **Floating Bottom Dock** | `264 × 66 px`, cách đáy `24 px`, 4 cột đều | `33 px` | Tab active có pill nền `rgba(255,255,255,0.14)` bo `27 px`, press scale `0.92` |
+| **Bottom Sheet (OCR / Voice / Inspector)** | `width: 100%`, `padding: 18px 22px 30px`, backdrop `blur(8px)` | `34px 34px 0 0` | Trượt lên `320ms cubic-bezier(0.22, 1, 0.36, 1)` |
+| **Event-Driven Notification Toast** | `left/right: 18px`, `top: 66px`, `padding: 13px 15px` | `22 px` | Trượt xuống `420ms cubic-bezier(0.22, 1, 0.36, 1)`, hiển thị raw noti + latency (`Gatekeeper 11ms · SLM Q4_K_M`) + kết quả phân loại |
+
+---
+
+## 8. 4-Tab Information Architecture (Pure Personal Multi-Account Finance)
+
+1. **Tab 1 — Tổng quan (`Home`)**:
+   - Hero Balance (`18.45M ₫`) + dòng tóm tắt `Đã chi · An toàn/ngày`.
+   - **3D Liquid-Glass Vault Card** chuyển nhanh giữa `Tổng 4 tài khoản` và từng ví cá nhân (`Vietcombank · 4417`, `Ví MoMo · 8821`, `MB Bank · 9012`, `Tiền mặt`).
+   - 2 nút kính lỏng: **`OCR Hóa đơn`** (Google ML Kit) & **`Giọng nói`** (`sherpa-onnx` tiếng Việt offline).
+   - Danh sách **Giao dịch tự động gần đây** — bấm vào bất kỳ dòng nào để mở **AI Parse Inspector** (xem raw text, JSON trích xuất và 1 chạm sửa danh mục kích hoạt On-Device Active Learning).
+2. **Tab 2 — Phân tích (`Analytics` — AI Module 3)**:
+   - 2 KPI Glass Cards: **Dự báo cuối tháng** (`LightGBM · MAPE`) & **Ngân sách an toàn mỗi ngày**.
+   - **Thẻ Cảnh báo Bất thường** (`Isolation Forest + Modified Z-Score 60 ngày`): phát hiện trừ tiền trùng 10 phút hoặc chi tiêu đột biến, có 2 nút hành động `Xác nhận hợp lệ` / `Đánh dấu kiểm tra`.
+   - **Thẻ Cơ cấu chi tiêu** (loại trừ chuyển khoản nội bộ): thanh tiến trình gradient `#38BDF8 → #818CF8` kèm số tiền và tỷ trọng `%`.
+3. **Tab 3 — Trợ lý AI (`Offline RAG` — AI Module 2)**:
+   - Hội thoại hỏi đáp tài chính tiếng Việt chạy 100% ở Airplane Mode.
+   - Mỗi câu trả lời AI đính kèm dòng **Hybrid RAG Telemetry** (`SQLCipher (ms) · ObjectBox HNSW (ms) · 0B Cloud`) chứng minh không ảo giác số học và không rò rỉ PII.
+   - Hàng chip gợi ý nhanh (`Chi tiêu cà phê?`, `So sánh VCB & MoMo`, `Dự báo cuối tháng`, `Kiểm tra bất thường`) + ô nhập câu hỏi tự do.
+4. **Tab 4 — Bảo mật (`Vault / Settings`)**:
+   - Công tắc **Chế độ Máy bay (Offline 100%)** và **Zero-Knowledge Cloud Backup** (`Argon2id + AES-256-GCM`).
+   - Bảng trạng thái mô hình AI trên máy (`Gatekeeper INT8`, `Qwen2.5-0.5B GGUF Q4_K_M`, `ObjectBox HNSW 384-D 0B PII`).
+   - Danh sách bật/tắt **Whitelist `NotificationListenerService`** theo từng ngân hàng/ví điện tử (`Vietcombank`, `MoMo`, `MB Bank`, `Techcombank`, ...).
+
+---
+
+## 9. Implementation Tokens Export (Flutter & Web Admin)
+
+### 9.1 Flutter (`mobile/lib/core/theme/edgefin_tokens.dart`)
+```dart
+import 'package:flutter/material.dart';
+
+abstract final class EdgeFinTokens {
+  // Void & Canvas (60%)
+  static const bgVoid = Color(0xFF07080A);
+  static const bgScreen = Color(0xFF090A0D);
+  static const bgGlow = Color(0xFF141820);
+
+  // Liquid Glass & Surfaces (28%)
+  static const glassTint = Color(0xFF111216);       // vec3(0.065, 0.072, 0.088)
+  static const surfaceRow = Color(0x09FFFFFF);      // rgba(255,255,255,0.035)
+  static const surfacePanel = Color(0x0DFFFFFF);    // rgba(255,255,255,0.050)
+  static const surfaceSheet = Color(0xF5101218);    // rgba(16,18,24,0.96)
+  static const surfaceToast = Color(0xE00E1016);    // rgba(14,16,22,0.88)
+  static const borderHairline = Color(0x1CFFFFFF);  // rgba(255,255,255,0.11)
+  static const borderGlassRim = Color(0x38FFFFFF);  // rgba(255,255,255,0.22)
+
+  // Typography Ink (8%)
+  static const textPrimary = Color(0xFFF7F8FA);
+  static const textSecondary = Color(0x94FFFFFF);   // 58%
+  static const textDim = Color(0x5CFFFFFF);         // 36%
+
+  // Semantic & Privacy Accents (4%)
+  static const accentSky = Color(0xFF7DD3FC);
+  static const accentIndigo = Color(0xFF818CF8);
+  static const statusEmerald = Color(0xFF34D399);
+  static const statusRose = Color(0xFFFB7185);
+  static const statusAmber = Color(0xFFFBBF24);
+
+  // Radii
+  static const double rVaultCard = 36.0;
+  static const double rDock = 33.0;
+  static const double rPill = 32.0;
+  static const double rPanel = 26.0;
+  static const double rRow = 20.0;
+  static const double rSheetTop = 34.0;
+}
+```
+
+### 9.2 Web Admin MLOps (`web-admin/src/styles/tokens.css`)
 ```css
 :root {
-  --ef-canvas: #000000;
-  --ef-surface: rgba(11, 12, 16, 0.72);
-  --ef-surface-elevated: rgba(18, 20, 27, 0.78);
-  --ef-hairline: rgba(255, 255, 255, 0.09);
-  --ef-gold: #EAB308;
-  --ef-gold-light: #FFE082;
-  --ef-porcelain: #FAF8F2;
-  --ef-ai-celestial: #38BDF8;
-  --ef-income: #10B981;
-  --ef-anomaly: #F87171;
+  --ef-bg: #07080a;
+  --ef-screen: #090a0d;
+  --ef-text: #f7f8fa;
+  --ef-muted: rgba(255, 255, 255, 0.58);
+  --ef-dim: rgba(255, 255, 255, 0.36);
+  --ef-line: rgba(255, 255, 255, 0.11);
+  --ef-glass-border: rgba(255, 255, 255, 0.22);
+  --ef-accent: #7dd3fc;
+  --ef-indigo: #818cf8;
+  --ef-emerald: #34d399;
+  --ef-rose: #fb7185;
+  --ef-amber: #fbbf24;
+  --ef-font-display: 'Hanken Grotesk', 'Inter', system-ui, sans-serif;
+  --ef-font-body: 'Inter', system-ui, sans-serif;
+  --ef-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 ```
-
----
-
-## 9. Interactive UI/UX Prototype & Money Lover Flow Reference
-
-Bản mẫu tương tác chạy trực tiếp trên trình duyệt (không cần build Flutter) được lưu tại:
-- **Interactive Prototype**: [edgefin_ui_prototype.html](prototype/edgefin_ui_prototype.html)
-- **Brand Logo Vector Pack**: `assets/brand/logo_mark.svg`, `assets/brand/logo_wordmark.svg`, `assets/brand/ic_stat_edgefin.svg`
-- **Philosophy Background SVGs**: `assets/backgrounds/bg_wealth_steps_dark.svg`, `assets/backgrounds/bg_wealth_steps_light.svg`
-
-### Kiến trúc điều hướng 5 vị trí (Kế thừa tinh hoa UX Money Lover + Nâng cấp AI On-Device)
-1. **Tổng quan (`Home`)**: Ẩn/hiện số dư, Hero Obsidian Vault Card, dải trượt ngang *Ví của tôi* (`My Wallets`), *Báo cáo tháng này* so sánh tháng trước & giao dịch gần đây.
-2. **Sổ chi tiêu (`Ledger`)**: Bộ lọc tháng (`T11` / `T12`), thanh tóm tắt `Tiền vào · Tiền ra · Còn lại`, gom nhóm giao dịch theo ngày kèm nút `Duyệt AI` (Active Learning 1 chạm).
-3. **Nút `+` Vàng nổi trung tâm (`Quick Add FAB`)**: Mở Bottom Sheet 3 chế độ — **Nhập tay**, **Quét Hóa Đơn OCR (Google ML Kit)** và **Giọng Nói Offline (`sherpa-onnx`)**.
-4. **Ngân sách (`Budget & Forecast`)**: Thẻ tổng ngân sách có **vạch `▼ Hôm nay`** và hạn mức chi an toàn mỗi ngày (AI Module 3) + cảnh báo bất thường Isolation Forest.
-5. **AI Offline (`Hybrid RAG`)**: Trợ lý hỏi đáp tài chính 100% Airplane Mode dựa trên `SQLCipher` + `ObjectBox HNSW` có trích dẫn giao dịch gốc.
-
