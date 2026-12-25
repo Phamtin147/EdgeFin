@@ -1,17 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="efGold" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFF2B2"/>
-      <stop offset="50%" stop-color="#EAB308"/>
-      <stop offset="100%" stop-color="#9A6B16"/>
-    </linearGradient>
-    <radialGradient id="efBg" cx="30%" cy="20%" r="85%">
-      <stop offset="0%" stop-color="#171923"/>
-      <stop offset="100%" stop-color="#040406"/>
+    <radialGradient id="efVoid" cx="28%" cy="18%" r="88%">
+      <stop offset="0%" stop-color="#1A202C"/>
+      <stop offset="55%" stop-color="#0B0D12"/>
+      <stop offset="100%" stop-color="#07080A"/>
     </radialGradient>
+    <linearGradient id="efSweep" x1="18" y1="108" x2="112" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="56%" stop-color="#7DD3FC" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="efRim" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="78%" stop-color="#7DD3FC" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="efGlassFill" x1="20" y1="18" x2="108" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.15"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+    </linearGradient>
+    <linearGradient id="efPlatinum" x1="38" y1="32" x2="90" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E5E9F0"/>
+      <stop offset="100%" stop-color="#B8C2D1"/>
+    </linearGradient>
+    <linearGradient id="efAccentBar" x1="40" y1="64" x2="80" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
   </defs>
-  <rect width="128" height="128" rx="30" fill="url(#efBg)"/>
-  <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="url(#efGold)" stroke-opacity="0.45" stroke-width="1.5"/>
-  <path d="M64 16 A48 48 0 1 1 25.5 92.8" stroke="url(#efGold)" stroke-width="3.2" stroke-linecap="round"/>
-  <path d="M44 40 H86 L79 49 H54 V59.5 H77 V68.5 H54 V79 H86 L79 88 H44 V40 Z" fill="url(#efGold)"/>
+  <rect width="128" height="128" rx="34" fill="url(#efVoid)"/>
+  <rect width="128" height="128" rx="34" fill="url(#efSweep)"/>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#efGlassFill)" stroke="url(#efRim)" stroke-width="1.5"/>
+  <!-- Sculpted geometric E monogram (Event-Driven · Edge AI · Encrypted Vault) -->
+  <rect x="40" y="36" width="48" height="10" rx="5" fill="url(#efPlatinum)"/>
+  <rect x="40" y="59" width="36" height="10" rx="5" fill="url(#efAccentBar)"/>
+  <rect x="40" y="82" width="48" height="10" rx="5" fill="url(#efPlatinum)"/>
+  <rect x="40" y="36" width="11" height="56" rx="5.5" fill="url(#efPlatinum)"/>
 </svg>

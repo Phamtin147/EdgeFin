@@ -156,9 +156,22 @@ gc += rim * (0.06 + 0.44 * t1 + 0.24 * t2);
 
 ---
 
-## 6. Iconography & Visual System
+## 6. Brand Assets, Fonts & Iconography (`assets/`)
 
-- **Bộ icon chuẩn**: **Phosphor Icons** (`phosphor_flutter` cho Android, `@phosphor-icons/react` hoặc SVG chuẩn `viewBox="0 0 256 256"` cho Web Admin), nét đều mảnh hiện đại, kích thước chuẩn:
+### 6.1 Brand Identity Pack (`assets/brand/`)
+- `app_icon_1024.png` (`1024×1024`) & `app_icon_512.png` (`512×512`) — Biểu tượng ứng dụng 3D **Obsidian Liquid-Glass** (kính mờ bo squircle + viền khúc xạ specular + chữ `E` bạch kim chải mờ có tia tán sắc `#7DD3FC`/`#34D399`).
+- `logo_mark.svg` — Logo vector vuông tối giản (1:1) đồng bộ nền `#07080A` và thanh nhấn `#7DD3FC → #34D399`.
+- `logo_wordmark.svg` — Logo + chữ `EdgeFin` (`Hanken Grotesk`) + dòng phụ `ON-DEVICE AI · 0B CLOUD`.
+- `ic_stat_edgefin.svg` — Icon đơn sắc `#FFFFFF` (`24×24`) cho thanh trạng thái Android `NotificationListenerService`.
+
+### 6.2 Bundled Fonts & Backdrop (`assets/fonts/`, `assets/backgrounds/`)
+- `assets/fonts/Hanken.woff2` & `assets/fonts/Inter.woff2` — Bộ font chính thức đi kèm trong repo.
+- `assets/backgrounds/bg_liquid_glass_dark.jpg` — Ảnh hậu cảnh ánh sáng chải chéo chính thức cho shader kính lỏng.
+
+### 6.3 Iconography (`assets/icons/` — 25 Official Phosphor Icons)
+- **Bộ icon chuẩn**: **Phosphor Icons** (`@phosphor-icons/core` regular `viewBox="0 0 256 256"`, `phosphor_flutter` cho Android, `@phosphor-icons/react` cho Web Admin), đã đóng gói sẵn 25 file SVG gốc trong `assets/icons/`:
+  `house`, `chart-bar`, `sparkle`, `shield-check`, `scan`, `microphone`, `contactless-payment`, `coffee`, `car`, `shopping-bag`, `arrows-left-right`, `paper-plane-tilt`, `wallet`, `bank`, `receipt`, `bell`, `lock-key`, `cloud-slash`, `cpu`, `sliders-horizontal`, `warning`, `check-circle`, `plus`, `eye`, `eye-slash`.
+- **Kích thước chuẩn**:
   - Dock navigation: `21 × 21 px`
   - Action pills (`OCR Hóa đơn`, `Giọng nói`): `20 × 20 px`
   - Transaction category box: icon `18 × 18 px` đặt trong khung vuông bo góc `38 × 38 px`, `radius: 13 px`, nền `rgba(255,255,255,0.07)`, viền `1px rgba(255,255,255,0.10)`.
