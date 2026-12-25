@@ -1,0 +1,45 @@
+---
+trigger: always_on
+---
+
+# EdgeFin Capstone Project — Mandatory Workspace Rules (`SEP490` · Spring 2027)
+
+Applies automatically to every code, AI/ML, UI/UX, backend, testing, and documentation task in `Phamtin147/EdgeFin`.
+
+## 1. Non-Negotiable Product Scope & Privacy Guarantees
+- **100% Pure Multi-Account Personal Finance on Android**: Track multiple personal bank accounts, e-wallets, and cash (`Vietcombank`, `MoMo`, `MB Bank`, `Techcombank`, `Cash`, etc.) with automatic internal-transfer reconciliation (`SHA-256` 120s window). **NEVER** add shared group wallets, couple budgets, or group bill splitting.
+- **Privacy-First & Zero-PII Architecture**:
+  - Default mode is **100% Offline** (fully functional in Airplane Mode without login; **0 bytes** of raw bank/SMS financial text ever sent to external APIs).
+  - **Strict Storage Split**: `SQLCipher (AES-256 + Android Keystore)` stores all sensitive ledger records; `ObjectBox HNSW` stores `{tx_uuid, embedding[384]}` ONLY (**0 bytes PII**).
+  - **Optional Zero-Knowledge Sync**: User account (`Email + Password` + optional 6-digit PIN) using client-side `Argon2id` dual-branch key derivation + `AES-256-GCM`; FastAPI + PostgreSQL 17 backend stores opaque ciphertext only.
+
+## 2. Four Core On-Device AI Modules & Measurable KPIs
+1. **Zero-API Event-Driven Capture**: Native Android Kotlin `NotificationListenerService` + durable `WorkManager` queue + timestamp reconciliation + SHA-256 120s deduplication (zero 24/7 polling).
+2. **AI Module 1 — Two-Stage Vietnamese Financial IE & Categorization**:
+   - Stage 1: Quantized `INT8 ONNX` Gatekeeper Classifier (`< 15 ms`, target `F1 >= 97%`).
+   - Stage 2: LoRA fine-tuned `Qwen2.5-0.5B` / `Qwen3-0.6B` (`GGUF Q4_K_M` + GBNF JSON constraints) for **Tier A (`>= 6 GB RAM`)**, with distilled `PhoBERT`/`XLM-R INT8` fallback for **Tier B (`4 GB RAM` / Helio G99)**; target Amount/Direction Exact Match `>= 98%`, Category Macro-F1 `>= 88%`, plus on-device Active Learning.
+3. **AI Module 2 — Embedded Vector DB & Offline Hybrid RAG**:
+   - `multilingual-e5-small INT8 ONNX` + `ObjectBox HNSW` + deterministic `SQLCipher` SQL aggregation (zero arithmetic hallucination; target SQL Exactness `>= 95%`).
+4. **AI Module 3 — Anomaly Detection & Cash-Flow Forecasting**:
+   - On-device Isolation Forest (`ONNX`) + 60-day Modified Z-Score + 10-minute duplicate charge guard (target `F1 >= 85%`) and LightGBM / Holt-Winters forecast (target `MAPE <= 12%`).
+5. **AI Module 4 — Multimodal Cash Input**:
+   - On-device Receipt OCR (`Google ML Kit` / `PaddleOCR-lite`) + offline Vietnamese Voice-to-Expense (`sherpa_onnx` `zipformer-vi`) routed through AI Module 1.
+
+## 3. UI/UX Design System — `Obsidian Liquid-Glass` (`docs/DESIGN.md`)
+- **Source of Truth**: Always follow `docs/DESIGN.md` and use the official backdrop asset `assets/backgrounds/bg_liquid_glass_dark.jpg`.
+- **Color Ratio (`60 – 28 – 8 – 4`)**: Void `#07080A`/`#090A0D` (60%), Liquid-Glass Frosted Surfaces `vec3(0.065, 0.072, 0.088)` (28%), Neutral Ink `#F7F8FA` / `58%` / `36%` (8%), Semantic Accents `#7DD3FC`, `#818CF8`, `#34D399`, `#FB7185`, `#FBBF24` (4%).
+- **Typography & Icons**: `Hanken Grotesk` (display/numbers, `tabular-nums`) + `Inter` (Vietnamese body) + `JetBrains Mono` (AI/SQL traces). Icons: **Phosphor Icons** only. **Zero emojis** in UI or technical docs.
+- **Shader & Hardware Tiering**:
+  - Always guard GLSL/Impeller `pow(base, exp)` calls with `max(base, 1e-4)` to prevent `NaN` black inner rectangles on large cards.
+  - **Tier A (`>= 6 GB RAM`)**: Flutter Impeller Fragment Shader + gyroscope 3D Vault Card tilt.
+  - **Tier B (`4 GB RAM`)**: Lightweight `BackdropFilter(sigma: 18)` + rim gradient (zero frame drop).
+- **4-Tab Floating Dock**: Strictly 4 tabs (`Tổng quan`, `Phân tích`, `Trợ lý AI`, `Bảo mật`) with sliding spring indicator and reduced-motion compliance.
+
+## 4. Team, Supervisors & Environment Conventions
+- **University**: FPT University — Quy Nhon Campus (`SEP490`, `Spring 2027`, Specialty: `IS`).
+- **Supervisors**: Lê Văn Khang (`khanglv4@fpt.edu.vn`, `0342611386`, `Mr. Khang`) & Nguyễn Đăng Khoa (`khoand96@fe.edu.vn`, `0984290981`, `Mr. Khoa`).
+- **Team (03 SE Members)**:
+  - Phạm Trung Tín (`QE190087`, `0395469889`, `huhume147@gmail.com`) — Leader, AI/ML Pipeline & Architecture (34%)
+  - Phạm Huỳnh Sum (`QE190117`, `0337246416`, `sumhoathanh@gmail.com`) — Flutter UI/UX, Kotlin Listener, OCR/Voice, SQLCipher (33%)
+  - Lê Kiên Cường (`HE191111`, `0899291352`, `cuongttgl1975@gmail.com`) — FastAPI + PostgreSQL 17, Web Admin MLOps, Security/QA (33%)
+- **Workspace & Disk Hygiene**: Always update `graphify` (`graphify update .`) after code changes; keep heavy SDKs, caches, models, and datasets on `D:\Dev\` (never bloat `C:` and never touch external USB drives).
