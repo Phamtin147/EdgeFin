@@ -141,6 +141,7 @@ flowchart TD
 
 - [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — Detailed step-by-step Master Implementation Plan (`WS-01` → `WS-10`, unassigned) with verified 2026 on-device AI/Android architecture, monorepo layout, contracts, and verification checklist.
 - [DESIGN.md](docs/DESIGN.md) — Master UI/UX Design System (**Titanium Noir: Celestial Vault** — High-Contrast Dark & Seraphic Porcelain Light, Frosted Glass, *Wealth Steps* background philosophy, Logo & Money Lover-inspired UX flow) + [Interactive HTML Prototype](docs/prototype/edgefin_ui_prototype.html).
+- [SEP490_Capstone_Project_Register_EdgeFin.docx](docs/SEP490_Capstone_Project_Register_EdgeFin.docx) — Official FPT University SEP490 Capstone Project Register form (filled with 2 mentors, 3 SE members, 04 On-Device AI modules, and 14-week Spring 2027 schedule).
 - [CAPSTONE_PROPOSAL_INSIDEUNI.md](docs/CAPSTONE_PROPOSAL_INSIDEUNI.md) — Official upgraded proposal ready for `insideuni.fpt.edu.vn` submission, 10 project tags, and defense Q&A brief.
 - [AI_TECHNICAL_SPECIFICATION.md](docs/AI_TECHNICAL_SPECIFICATION.md) — Detailed technical blueprint for all 4 On-Device AI modules, Vietnamese financial dataset design, adaptive device-tier fallback, benchmarking, and privacy threat model.
 - [TEAM_WORKLOAD_AND_ROADMAP.md](docs/TEAM_WORKLOAD_AND_ROADMAP.md) — 03-member SE responsibility matrix and 14-week Spring 2027 schedule aligned to FPT Review 1, 2, 3, and Final Defense.
