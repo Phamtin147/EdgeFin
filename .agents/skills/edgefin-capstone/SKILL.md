@@ -21,12 +21,15 @@ description: >-
   - Start: `D:\Dev\Tools\pg-start.ps1` | Stop: `D:\Dev\Tools\pg-stop.ps1`
 - **Verified GPU Stack**: Python 3.12 + PyTorch `2.15.0+rocm10.2.0` (`device-gfx1031`, AMD Radeon RX 6700 XT 12 GB VRAM), `transformers`, `peft`, `trl`, `optimum-onnx`, `skl2onnx`, `lightgbm`, `llama.cpp` Vulkan, Flutter `3.50+`, Android SDK 36 + NDK r27, Node + `pnpm`.
 
-## 2. Canonical Documentation Map (Read Before Coding)
-Always navigate via `graphify-out/` first, then reference:
-1. `docs/DESIGN.md` — **Obsidian Liquid-Glass** design tokens, shader math (with anti-NaN `max(ed, 1e-4)`), 4-tab layout, Tier A/B adaptation, and Section 10 Motion Choreography.
-2. `docs/AI_TECHNICAL_SPECIFICATION.md` — 4 On-Device AI Modules, dataset schema (`EdgeFin-VN-FinNotif`), quantization targets, and KPIs.
-3. `docs/IMPLEMENTATION_PLAN.md` — End-to-end architecture across `mobile/`, `ai-pipeline/`, `backend/`, and `web-admin/`.
-4. `docs/TEAM_WORKLOAD_AND_ROADMAP.md` — 14-week sprint plan & 3-member workload split (34% / 33% / 33%).
+## 2. Official GSD Execution Loop & Canonical Documentation Map
+EdgeFin uses **official Get Shit Done v1.42.3** (`.agent/` + `.planning/`):
+1. **Start Every Session with GSD**: Read `.planning/STATE.md` and `.planning/ROADMAP.md` (or run `/gsd-progress`) before coding.
+2. **Phase Execution Loop**: `/gsd-discuss-phase <N>` → `/gsd-plan-phase <N>` (generates `.planning/phases/XX-name/{phase}-{plan}-PLAN.md`) → `/gsd-execute-phase <N>` (parallel Wave execution + `{phase}-{plan}-SUMMARY.md`) → `/gsd-verify-work <N>`.
+3. **Validate GSD Integrity**: `node .agent/get-shit-done/bin/gsd-tools.cjs roadmap analyze`.
+4. **Canonical Technical Docs** (navigate via `graphify-out/` first):
+   - `docs/DESIGN.md` — **Obsidian Dark & Porcelain Light Liquid-Glass** design tokens, shader math (with anti-NaN `max(ed, 1e-4)`), V5 logo pack, 4-tab layout, Tier A/B adaptation, and Section 10 Motion Choreography (including Opaque Glass Frost Splash).
+   - `docs/KNOWLEDGE_BASE.md` — Full engineering reference (OEM battery survival, GBNF JSON, Hybrid RAG, Argon2id ZK sync, Defense Q&A).
+   - `docs/AI_TECHNICAL_SPECIFICATION.md` & `docs/IMPLEMENTATION_PLAN.md` — 4 On-Device AI Modules, dataset schema (`EdgeFin-VN-FinNotif`), and monorepo architecture.
 
 ## 3. Core Engineering Workflows
 
@@ -53,7 +56,7 @@ Always navigate via `graphify-out/` first, then reference:
 ### C. Backend & Web Admin MLOps (`backend/` + `web-admin/`)
 1. **FastAPI + PostgreSQL 17**: Auth (`Email + Password` + optional 6-digit PIN), Zero-Knowledge encrypted blob sync (server validates auth & stores opaque AES-256-GCM ciphertext only), versioned OTA model registry (`SHA-256`, Tier A/B targeting), and dynamic bank notification whitelist/schema registry.
 2. **Web Admin (`React + TypeScript + Tailwind`)**: Apply `Obsidian Liquid-Glass` tokens (`tokens.css`), Phosphor icons, zero emojis, and verify every UI change via live browser screenshots.
-3. **Prototyping**: Use **Uberdesigner MCP (`uberdesigner`)** for rapid 3D/WebGL/Liquid-Glass demos and landing showcases.
+3. **Uberdesigner MCP (`uberdesigner`) for UI/UX & Motion Craft**: Always leverage `uberdesigner` (`browse_library`, `get_template`, `text_animation`, `image_effect`, `ui_morph`, `brand_kit`) for Liquid-Glass shaders, Porcelain Light surfaces (`paper-widgets`), Glass Frost Splash (`lucid` + `focus-reveal`), Web Admin MLOps components, and defense showcase prototypes. Always clamp `pow(base, exp)` with `max(base, 1e-4)` in GLSL/Impeller shaders.
 
 ## 4. Verification & Git Hygiene Checklist
 - Run unit tests (`pytest` / `flutter test`) and linters (`ruff` / `dart analyze`).

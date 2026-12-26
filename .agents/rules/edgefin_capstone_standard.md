@@ -25,17 +25,23 @@ Applies automatically to every code, AI/ML, UI/UX, backend, testing, and documen
 5. **AI Module 4 — Multimodal Cash Input**:
    - On-device Receipt OCR (`Google ML Kit` / `PaddleOCR-lite`) + offline Vietnamese Voice-to-Expense (`sherpa_onnx` `zipformer-vi`) routed through AI Module 1.
 
-## 3. UI/UX Design System — `Obsidian Liquid-Glass` (`docs/DESIGN.md`)
-- **Source of Truth**: Always follow `docs/DESIGN.md` and use the official backdrop asset `assets/backgrounds/bg_liquid_glass_dark.jpg`.
-- **Color Ratio (`60 – 28 – 8 – 4`)**: Void `#07080A`/`#090A0D` (60%), Liquid-Glass Frosted Surfaces `vec3(0.065, 0.072, 0.088)` (28%), Neutral Ink `#F7F8FA` / `58%` / `36%` (8%), Semantic Accents `#7DD3FC`, `#818CF8`, `#34D399`, `#FB7185`, `#FBBF24` (4%).
-- **Typography & Icons**: `Hanken Grotesk` (display/numbers, `tabular-nums`) + `Inter` (Vietnamese body) + `JetBrains Mono` (AI/SQL traces). Icons: **Phosphor Icons** only. **Zero emojis** in UI or technical docs.
+## 3. UI/UX Design System — `Obsidian Dark & Porcelain Light Liquid-Glass` (`docs/DESIGN.md`)
+- **Source of Truth**: Always follow `docs/DESIGN.md`, `docs/KNOWLEDGE_BASE.md`, and use the official backdrop asset `assets/backgrounds/bg_liquid_glass_dark.jpg` + V5 brand pack (`assets/brand/logo_mark.svg`, `logo_mark_light.svg`).
+- **Uberdesigner MCP (`uberdesigner`) Mandatory for Visual Craft & Motion**: Proactively use the installed **Uberdesigner MCP** (`browse_library`, `get_template`, `text_animation`, `image_effect`, `ui_morph`, `brand_kit`) when designing or refining Liquid-Glass shaders, Glass Frost Splash (`lucid` + `focus-reveal`), Porcelain Light surfaces (`paper-widgets`), Web Admin MLOps components, or defense demos.
+- **Color Ratio (`60 – 28 – 8 – 4`)**: Dark Void `#07080A`/`#090A0D` & Light Paper `#E7E5E0`/`#F8F7F4` (60%), Liquid-Glass Frosted Surfaces (28%), Neutral Ink `#F7F8FA` / `#141416` (8%), Semantic Accents `#7DD3FC`/`#0284C7`, `#34D399`/`#059669`, `#FB7185`/`#DC2626` (4%).
+- **Typography & Icons**: `Hanken Grotesk` (display/numbers, `tabular-nums`) + `Inter` (Vietnamese body) + `JetBrains Mono` (AI/SQL traces). Icons: **25 Official Phosphor Icons** (`assets/icons/`, `phosphor_flutter`, `@phosphor-icons/react`) only. **Zero emojis** in UI or technical docs.
 - **Shader & Hardware Tiering**:
   - Always guard GLSL/Impeller `pow(base, exp)` calls with `max(base, 1e-4)` to prevent `NaN` black inner rectangles on large cards.
-  - **Tier A (`>= 6 GB RAM`)**: Flutter Impeller Fragment Shader + gyroscope 3D Vault Card tilt.
+  - **Tier A (`>= 6 GB RAM`)**: Flutter Impeller Fragment Shader + `RepaintBoundary` + gyroscope 3D Vault Card tilt.
   - **Tier B (`4 GB RAM`)**: Lightweight `BackdropFilter(sigma: 18)` + rim gradient (zero frame drop).
-- **4-Tab Floating Dock**: Strictly 4 tabs (`Tổng quan`, `Phân tích`, `Trợ lý AI`, `Bảo mật`) with sliding spring indicator and reduced-motion compliance.
+- **4-Tab Floating Dock**: Strictly 4 tabs (`Tổng quan`, `Phân tích`, `Trợ lý AI`, `Bảo mật`) with sliding spring indicator, Opaque Glass Frost Launch Splash, and Reduce Motion compliance.
 
-## 4. Team, Supervisors & Environment Conventions
+## 4. Official GSD Workflow (`.agent/` + `.planning/`) — Mandatory Execution Discipline
+- **Single Source of Truth**: This repository runs official **Get Shit Done v1.42.3** (`--antigravity --local --profile=standard`). Always read `.planning/STATE.md` and `.planning/ROADMAP.md` before starting any implementation session.
+- **Strict Phase Loop**: Follow `/gsd-progress` → `/gsd-discuss-phase <N>` → `/gsd-plan-phase <N>` → `/gsd-execute-phase <N>` → `/gsd-verify-work <N>`. Every plan lives in `.planning/phases/XX-name/{phase}-{plan}-PLAN.md` and produces `{phase}-{plan}-SUMMARY.md` upon completion.
+- **Validation**: Verify roadmap/state integrity via `node .agent/get-shit-done/bin/gsd-tools.cjs roadmap analyze` after planning or phase transitions.
+
+## 5. Team, Supervisors & Environment Conventions
 - **University**: FPT University — Quy Nhon Campus (`SEP490`, `Spring 2027`, Specialty: `IS`).
 - **Supervisors**: Lê Văn Khang (`khanglv4@fpt.edu.vn`, `0342611386`, `Mr. Khang`) & Nguyễn Đăng Khoa (`khoand96@fe.edu.vn`, `0984290981`, `Mr. Khoa`).
 - **Team (03 SE Members)**:
