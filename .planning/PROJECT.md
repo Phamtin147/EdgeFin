@@ -17,7 +17,7 @@ Zero-friction, 100% offline-capable personal expense tracking across multiple Vi
 
 - ✓ **Architecture & Proposal** — Finalized pure multi-account personal finance scope, 4 On-Device AI modules, measurable KPIs, and SEP490 registration (`docs/CAPSTONE_PROPOSAL_INSIDEUNI.md`, `docs/SEP490_Capstone_Project_Register_EdgeFin.docx`).
 - ✓ **Design System & Brand Pack** — Finalized `Obsidian Dark` & `Porcelain Light` Liquid-Glass design tokens, WebGL/Impeller shader spec with `max(ed, 1e-4)` anti-NaN guard, 12 animations, V5 logo (Dark/Light SVG + PNG), and 25 official Phosphor icons (`docs/DESIGN.md`, `assets/`).
-- ✓ **Dev & ROCm GPU Environment** — Verified Python 3.12 + PyTorch `2.15.0+rocm10.2.0` (`RX 6700 XT 12 GB`), `llama.cpp` Vulkan, Flutter `3.50`, Android SDK 36 + NDK r27, PostgreSQL 17 (`D:\Dev\Tools\edgefin-env.ps1`).
+- ✓ **Cross-Platform Dev & GPU Toolchain** — Standard local setup using Python 3.12 (`.venv` with PyTorch CUDA/ROCm/CPU), `llama.cpp`, Flutter 3.x, Android SDK 36 + NDK r27, Node.js + `pnpm`, and PostgreSQL 17 (Docker or local).
 
 ### Active
 

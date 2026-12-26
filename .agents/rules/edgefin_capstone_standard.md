@@ -48,4 +48,6 @@ Applies automatically to every code, AI/ML, UI/UX, backend, testing, and documen
   - Phạm Trung Tín (`QE190087`, `0395469889`, `huhume147@gmail.com`) — Leader, AI/ML Pipeline & Architecture (34%)
   - Phạm Huỳnh Sum (`QE190117`, `0337246416`, `sumhoathanh@gmail.com`) — Flutter UI/UX, Kotlin Listener, OCR/Voice, SQLCipher (33%)
   - Lê Kiên Cường (`HE191111`, `0899291352`, `cuongttgl1975@gmail.com`) — FastAPI + PostgreSQL 17, Web Admin MLOps, Security/QA (33%)
-- **Workspace & Disk Hygiene**: Always update `graphify` (`graphify update .`) after code changes; keep heavy SDKs, caches, models, and datasets on `D:\Dev\` (never bloat `C:` and never touch external USB drives).
+- **Team Git & Cross-OS Portability**:
+  - **Zero Hardcoded Local Paths**: NEVER commit personal absolute paths (`D:\Dev\...`, `C:\Users\<name>\...`, `/home/<user>/...`) or machine-specific GPU names into repo code, plans, scripts, or docs. Always use repo-relative paths and standard CLI tools (`python`, `pytest`, `ruff`, `flutter`, `pnpm`, `docker compose`).
+  - **Professional Branching & QA**: Develop each GSD plan on a dedicated feature branch (`feat/p{phase}-{plan}-<slug>`), pass all unit/integration/lint checks locally and in GitHub Actions CI before merging to `main`, and update `graphify` (`graphify update .`) after code changes.

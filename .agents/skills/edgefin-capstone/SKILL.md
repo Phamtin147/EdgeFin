@@ -9,17 +9,12 @@ description: >-
 
 # EdgeFin Capstone Development Skill (`Phamtin147/EdgeFin`)
 
-## 1. Repository & Local Environment Activation
+## 1. Repository & Cross-Platform Team Environment
 - **Repo**: `https://github.com/Phamtin147/EdgeFin` (`main`)
-- **Local Root**: `D:\Dev\EdgeFin` (Windows, with junction `C:\Users\Amtia\.gemini\antigravity\scratch\EdgeFin`) / `~/EdgeFin` (Linux)
-- **Windows Dev + GPU Shell Bootstrap**:
-  ```powershell
-  . D:\Dev\Tools\edgefin-env.ps1
-  D:\Dev\EdgeFin\.venv\Scripts\python.exe D:\Dev\Tools\check-edgefin-env.py
-  ```
-- **Portable PostgreSQL 17 (`edgefin` DB)**:
-  - Start: `D:\Dev\Tools\pg-start.ps1` | Stop: `D:\Dev\Tools\pg-stop.ps1`
-- **Verified GPU Stack**: Python 3.12 + PyTorch `2.15.0+rocm10.2.0` (`device-gfx1031`, AMD Radeon RX 6700 XT 12 GB VRAM), `transformers`, `peft`, `trl`, `optimum-onnx`, `skl2onnx`, `lightgbm`, `llama.cpp` Vulkan, Flutter `3.50+`, Android SDK 36 + NDK r27, Node + `pnpm`.
+- **Portability Rule**: All scripts, tests, and GSD plans run from the repository root using standard virtualenvs and CLI tools (Windows, macOS, and Linux compatible — zero hardcoded personal paths):
+  - **Python AI/Backend**: Python 3.12 `.venv` (`python -m pytest`, `ruff check`, PyTorch CUDA/ROCm/CPU, `transformers`, `peft`, `trl`, `optimum-onnx`, `skl2onnx`, `lightgbm`, `fastapi`, `sqlalchemy`, `alembic`).
+  - **Mobile**: Flutter 3.x (`flutter pub get`, `flutter analyze`, `flutter test`), Android SDK 36 + NDK r27+.
+  - **Web Admin & Infra**: Node.js LTS + `pnpm` (`pnpm install`, `pnpm run build`), PostgreSQL 17 (`docker compose up -d` or local instance).
 
 ## 2. Official GSD Execution Loop & Canonical Documentation Map
 EdgeFin uses **official Get Shit Done v1.42.3** (`.agent/` + `.planning/`):

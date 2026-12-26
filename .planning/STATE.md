@@ -38,7 +38,7 @@ Recent decisions affecting current work:
 
 - [Pre-Phase 1]: Pure multi-account personal finance scope locked (zero group wallets).
 - [Pre-Phase 1]: Design System finalized (`Obsidian Dark` & `Porcelain Light` Liquid-Glass, V5 Logo, 25 Phosphor Icons, 12 Animations, anti-NaN `max(base, 1e-4)`).
-- [Pre-Phase 1]: Local dev/GPU environment verified on `D:\Dev\EdgeFin` (ROCm RX 6700 XT PyTorch, Flutter 3.50, Android NDK r27, PostgreSQL 17).
+- [Pre-Phase 1]: Cross-platform monorepo toolchain standardized (Python 3.12 `.venv`, Flutter 3.x, Android NDK r27, Node + `pnpm`, PostgreSQL 17 via Docker or local).
 
 ### Pending Todos
 
