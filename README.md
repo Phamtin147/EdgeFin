@@ -140,6 +140,7 @@ flowchart TD
 ## <img src="assets/icons/file-text.svg" width="20" height="20" alt="docs" /> Project Documentation
 
 - [DE_CUONG_CHI_TIET_EDGEFIN.md](docs/DE_CUONG_CHI_TIET_EDGEFIN.md) — Detailed Capstone Proposal (Milestone 1 — anonymized public version).
+- [PHAN_CONG_NHIEM_VU.md](docs/PHAN_CONG_NHIEM_VU.md) — Standalone 03-member task assignment, 05 SP27 hard milestones, 14 GSD plans, and RACI matrix (anonymized, zero PII).
 - [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — Detailed step-by-step Master Implementation Plan (`WS-01` → `WS-10`, unassigned) with verified 2026 on-device AI/Android architecture, monorepo layout, contracts, and verification checklist.
 - [DESIGN.md](docs/DESIGN.md) — Master UI/UX Design System (**Obsidian Dark & Porcelain Light Liquid-Glass**) + [Interactive WebGL Prototype](assets/ui-prototype/).
 - [CAPSTONE_PROPOSAL_INSIDEUNI.md](docs/CAPSTONE_PROPOSAL_INSIDEUNI.md) — Upgraded capstone proposal summary, 10 project tags, and defense Q&A brief.
