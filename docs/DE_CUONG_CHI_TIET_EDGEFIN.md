@@ -57,7 +57,7 @@ Thiết kế, hiện thực hóa và đánh giá thực nghiệm hệ thống **
 ## 3. PHẠM VI ĐỀ TÀI (PROJECT SCOPE)
 
 ### 3.1 Trong phạm vi thực hiện (In-Scope)
-- **Nền tảng ứng dụng di động:** Hệ điều hành **Android** (`minSdk 26` / Android 8.0 đến `targetSdk 36` / Android 16), hỗ trợ 2 phân tầng thiết bị **Tier A (`>= 6 GB RAM`)** và **Tier B (`4 GB RAM`, ví dụ Helio G99)**.
+- **Nền tảng ứng dụng di động:** Hệ điều hành **Android** (`minSdk 30` / Android 11 đến `targetSdk 36` / Android 16), hỗ trợ 2 phân tầng thiết bị **Tier A (`>= 6 GB RAM`)** và **Tier B (`4 GB RAM`, ví dụ Helio G99)**.
 - **Nghiệp vụ tài chính cá nhân đa tài khoản:** Quản lý song song nhiều tài khoản ngân hàng cá nhân (`VCB`, `TCB`, `MB`, `BIDV`, `VietinBank`, `ACB`, `TPBank`, `VPBank`, `Sacombank`...), ví điện tử (`MoMo`, `ZaloPay`, `ShopeePay`) và ví `Tiền mặt`; tự động nhận diện và loại trừ **chuyển khoản nội bộ** khỏi tổng chi tiêu; quản lý 12 danh mục chuẩn, ngân sách theo danh mục, hóa đơn định kỳ và mục tiêu tiết kiệm.
 - **Hệ thống AI cục bộ & Dữ liệu:** Toàn bộ vòng đời Dataset `EdgeFin-VN-FinNotif`, huấn luyện LoRA/QLoRA, lượng tử hóa `ONNX INT8` / `GGUF Q4_K_M`, biên dịch `llama.cpp` Android NDK r27+ (Arm KleidiAI), tích hợp `ObjectBox HNSW`, `ML Kit OCR` và `sherpa-onnx`.
 - **Hạ tầng hỗ trợ (Backend & Web Admin):** Backend `FastAPI + PostgreSQL 17` quản lý tài khoản tùy chọn, lưu trữ blob mã hóa `Zero-Knowledge`, phát hành mô hình AI OTA theo tầng RAM (`SHA-256`) và phân phối danh sách whitelist ngân hàng dạng JSON; Web Admin `React + TypeScript` quản trị OTA, bank schema và telemetry hiệu năng ẩn danh (opt-in).
